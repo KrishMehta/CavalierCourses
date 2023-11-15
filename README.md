@@ -1,11 +1,11 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/DC1SF4uZ)
-# Homework 6 - Responding to Change
+# Homework 6 - CRUDdy Course Reviews
 
 ## Authors
-1) Name, netid, [GitHub profile name]
-2) Name, netid, [GitHub profile name]
-3) Name, netid, [GitHub profile name]
-4) Name, netid, [GitHub profile name]
+1) Krish Mehta, kvm3jp, [KrishMehta]
+2) Darren Amona, tvs3rd, [darrenamona]
+3) Grant Garland, ups7sm, [Grant-B-Garland]
+4) Thomas DeCanio, nxp2xq, [thomasdecan]
 
 ## To Run
 
