@@ -17,10 +17,9 @@ public class CourseReviewsApplication extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        // TODO: Add FXML file name and set title
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(""));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
         Scene scene = new Scene(loader.load());
-        stage.setTitle("");
+        stage.setTitle("Login");
         stage.setScene(scene);
         stage.show();
     }
