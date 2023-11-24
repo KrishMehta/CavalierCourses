@@ -22,4 +22,9 @@ public class LoginController {
     @FXML
     private Button createNewUserButton;
 
+    public void initialize() {
+        createNewUserButton.setOnAction(event ->
+                SceneUtil.switchScene(event, "create_new_user.fxml"));
+    }
+
 }
