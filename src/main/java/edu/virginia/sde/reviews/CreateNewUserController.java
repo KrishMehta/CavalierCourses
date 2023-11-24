@@ -19,4 +19,10 @@ public class CreateNewUserController {
     @FXML
     private Button createNewUserButton;
 
+    @FXML
+    private void handleCreateNewUser() {
+        UserService userService = new UserService();
+        userService.createNewUser(username, password);
+    }
+
 }

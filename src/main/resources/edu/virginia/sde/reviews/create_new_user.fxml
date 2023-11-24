@@ -54,7 +54,7 @@
         <Font size="14.0" />
     </font>
 </TextField>
-<Button fx:id="createNewUserButton" layoutX="240.0" layoutY="294.0" mnemonicParsing="false" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
+    <Button fx:id="createNewUserButton" layoutX="240.0" layoutY="294.0" mnemonicParsing="false" onAction="#handleCreateNewUser" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
     <font>
         <Font size="14.0" />
     </font>
