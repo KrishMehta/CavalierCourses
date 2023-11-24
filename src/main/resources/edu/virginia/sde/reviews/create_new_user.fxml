@@ -44,17 +44,17 @@
         <Font size="24.0" />
     </font>
 </Text>
-<TextField layoutX="214.0" layoutY="131.0" promptText="Username" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
+<TextField fx:id="username" layoutX="214.0" layoutY="131.0" promptText="Username" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
     <font>
         <Font size="14.0" />
     </font>
 </TextField>
-<TextField layoutX="214.0" layoutY="184.0" promptText="Password" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
+<TextField fx:id="password" layoutX="214.0" layoutY="184.0" promptText="Password" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
     <font>
         <Font size="14.0" />
     </font>
 </TextField>
-<Button layoutX="240.0" layoutY="294.0" mnemonicParsing="false" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
+<Button fx:id="createNewUserButton" layoutX="240.0" layoutY="294.0" mnemonicParsing="false" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
     <font>
         <Font size="14.0" />
     </font>

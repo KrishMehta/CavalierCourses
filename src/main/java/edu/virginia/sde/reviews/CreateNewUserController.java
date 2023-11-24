@@ -1,6 +1,7 @@
 package edu.virginia.sde.reviews;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 /**
@@ -16,6 +17,6 @@ public class CreateNewUserController {
     private TextField password;
 
     @FXML
-    private TextField createNewUserButton;
+    private Button createNewUserButton;
 
 }
