@@ -16,12 +16,14 @@ public class CourseReviewsApplication extends Application {
     }
 
     @Override
-    public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
-        Scene scene = new Scene(loader.load());
-        stage.setTitle("Login");
-        stage.setScene(scene);
-        stage.show();
+    public void start(Stage primaryStage) throws Exception {
+        var fxmlloader = new FXMLLoader(getClass().getResource("login.fxml"));
+        var scene = new Scene(fxmlloader.load());
+        var controller = (LoginController) fxmlloader.getController();
+        controller.setPrimaryStage(primaryStage);
+        primaryStage.setTitle("Login");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 
 }
