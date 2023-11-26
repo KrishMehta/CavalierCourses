@@ -1,6 +1,8 @@
 package edu.virginia.sde.reviews;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
@@ -25,16 +27,18 @@ public class CreateNewUserController {
     @FXML
     private Button createNewUserButton;
 
-    private Stage primaryStage;
-
-    public void setPrimaryStage(Stage primaryStage) {
-        this.primaryStage = primaryStage;
-    }
+    @FXML
+    private Button backButton;
 
     @FXML
     private void handleCreateNewUser() {
         UserService userService = new UserService();
         userService.createNewUser(username, password);
+    }
+
+    @FXML
+    private void handleBackButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
     }
 
 }
