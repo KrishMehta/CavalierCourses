@@ -46,21 +46,26 @@
         <Font size="24.0" />
     </font>
 </Text>
-<TextField fx:id="username" layoutX="213.0" layoutY="131.0" promptText="Username" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
+<TextField fx:id="username" layoutX="214.0" layoutY="131.0" promptText="Username" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
     <font>
         <Font size="14.0" />
     </font>
 </TextField>
-<PasswordField fx:id="password" layoutX="213.0" layoutY="184.0" promptText="Password" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
+<PasswordField fx:id="password" layoutX="214.0" layoutY="184.0" promptText="Password" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;">
     <font>
         <Font size="14.0" />
     </font>
 </PasswordField>
+    <TextField fx:id="visiblePassword" layoutX="214.0" layoutY="184.0" promptText="Password" style="-fx-background-color: #C8CBD2; -fx-border-color: #232D4B;" visible="false">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </TextField>
     <Button fx:id="createNewUserButton" layoutX="239.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleCreateNewUser" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
     <font>
         <Font size="14.0" />
     </font>
 </Button>
-   <CheckBox alignment="CENTER" layoutX="404.0" layoutY="191.0" mnemonicParsing="false" text="Show Password" textFill="#f6f2f2" />
+    <CheckBox fx:id="showPasswordCheckBox" layoutX="404.0" layoutY="191.0" mnemonicParsing="false" onAction="#handleShowPassword" text="Show Password" textFill="#f8f8f8" />
    <Button fx:id="backButton" layoutX="281.0" layoutY="297.0" mnemonicParsing="false" text="Back" onAction="#handleBackButton" />
 </AnchorPane>

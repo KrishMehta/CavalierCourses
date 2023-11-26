@@ -22,7 +22,10 @@ public class CreateNewUserController {
     private PasswordField password;
 
     @FXML
-    private CheckBox checkBox;
+    private TextField visiblePassword;
+
+    @FXML
+    private CheckBox showPasswordCheckBox;
 
     @FXML
     private Button createNewUserButton;
@@ -39,6 +42,21 @@ public class CreateNewUserController {
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    // https://www.youtube.com/watch?v=cG9VV8wbOC0
+    // Used to make switch between visible password and hidden password
+    @FXML
+    private void handleShowPassword(ActionEvent event) {
+        if (showPasswordCheckBox.isSelected()) {
+            visiblePassword.setText(password.getText());
+            visiblePassword.setVisible(true);
+            password.setVisible(false);
+        } else {
+            password.setText(visiblePassword.getText());
+            password.setVisible(true);
+            visiblePassword.setVisible(false);
+        }
     }
 
 }

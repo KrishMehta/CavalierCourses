@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -22,10 +23,13 @@ public class LoginController {
     private TextField username;
 
     @FXML
-    private TextField password;
+    private PasswordField password;
 
     @FXML
-    private CheckBox checkBox;
+    private TextField visiblePassword;
+
+    @FXML
+    private CheckBox showPasswordCheckBox;
 
     @FXML
     private Button loginButton;
@@ -46,6 +50,22 @@ public class LoginController {
 
     private void handleCreateNewUser(ActionEvent event) {
         SceneUtil.switchScene(event, "create_new_user.fxml");
+    }
+
+
+    // https://www.youtube.com/watch?v=cG9VV8wbOC0
+    // Used to make switch between visible password and hidden password
+    @FXML
+    private void handleShowPassword(ActionEvent event) {
+        if (showPasswordCheckBox.isSelected()) {
+            visiblePassword.setText(password.getText());
+            visiblePassword.setVisible(true);
+            password.setVisible(false);
+        } else {
+            password.setText(visiblePassword.getText());
+            password.setVisible(true);
+            visiblePassword.setVisible(false);
+        }
     }
 
 
