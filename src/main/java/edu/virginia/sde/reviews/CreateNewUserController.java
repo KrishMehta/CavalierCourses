@@ -3,10 +3,7 @@ package edu.virginia.sde.reviews;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 /**
@@ -35,8 +32,19 @@ public class CreateNewUserController {
 
     @FXML
     private void handleCreateNewUser() {
-        UserService userService = new UserService();
-        userService.createNewUser(username, password);
+        String enteredPassword = password.getText();
+
+        if (enteredPassword.length() < 8) {
+            // ChatGPT: how would I create an error message for this if the password has a length of less than 8
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Invalid Password");
+            alert.setContentText("Password must be at least 8 characters long. Please enter a new password.");
+            alert.showAndWait();
+        } else {
+            UserService userService = new UserService();
+            userService.createNewUser(username, password);
+        }
     }
 
     @FXML
