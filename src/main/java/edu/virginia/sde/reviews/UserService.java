@@ -88,8 +88,6 @@ public class UserService {
                 session.getTransaction().rollback();
             }
             throw e;
-        } finally {
-            session.close();
         }
     }
 
