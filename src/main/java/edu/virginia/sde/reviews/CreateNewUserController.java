@@ -35,7 +35,14 @@ public class CreateNewUserController {
             String enteredUsername = username.getText();
         String enteredPassword = password.getText();
 
-        if (isUsernameTaken(enteredUsername)) {
+        if (enteredUsername.isEmpty()) {
+            //ChatGPT: help me create an error message using JavaFX for this issue
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Username cannot be empty");
+            alert.setContentText("Please choose a different username.");
+            alert.showAndWait();
+        } else if (isUsernameTaken(enteredUsername)) {
             //ChatGPT: help me create an error message using JavaFX for this issue
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
