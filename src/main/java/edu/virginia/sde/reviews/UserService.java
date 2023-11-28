@@ -46,7 +46,7 @@ public class UserService {
     }
 
     public boolean isUsernameTaken(String username) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        session = HibernateUtil.getSessionFactory().openSession();
         try {
 
             session.getTransaction().begin();
