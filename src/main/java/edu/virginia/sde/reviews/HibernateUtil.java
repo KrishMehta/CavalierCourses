@@ -35,6 +35,8 @@ public class HibernateUtil {
     }
 
     public static void shutdown() {
-        getSessionFactory().close();
+        if (getSessionFactory() != null && getSessionFactory().isOpen()) {
+            getSessionFactory().close();
+        }
     }
 }
