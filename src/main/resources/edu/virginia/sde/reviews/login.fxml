@@ -61,7 +61,7 @@
          <Font size="14.0" />
       </font>
    </TextField>
-   <Button fx:id="loginButton" layoutX="271.0" layoutY="245.0" mnemonicParsing="false" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Log In">
+   <Button fx:id="loginButton" layoutX="271.0" layoutY="245.0" mnemonicParsing="false" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Log In" onAction="#handleLogIn">
       <font>
          <Font size="14.0" />
       </font>

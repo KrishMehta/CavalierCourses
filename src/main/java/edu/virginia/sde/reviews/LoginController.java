@@ -69,4 +69,17 @@ public class LoginController {
     }
 
 
+    @FXML
+    private void handleLogIn(ActionEvent event) {
+        UserService userService = new UserService();
+        boolean loggedIn = userService.loginUser(username.getText(), password.getText());
+
+        if (loggedIn) {
+            SceneUtil.switchScene(event, "course_search.fxml");
+        } else {
+            System.out.println("Could not log in. Please try again.");
+        }
+    }
+
+
 }
