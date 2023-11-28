@@ -45,6 +45,34 @@ public class UserService {
         }
     }
 
+    public boolean loginUser(String username, String password) {
+        Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
+        session = HibernateUtil.getSessionFactory().openSession();
+
+        try {
+            session.getTransaction().begin();
+
+            Query<User> query = session.createQuery("FROM User u WHERE u.username = :username AND u.password = :password");
+            query.setParameter("username", username);
+            query.setParameter("password", password);
+
+            User user = query.uniqueResult();
+
+            session.getTransaction().commit();
+
+            return user != null; // User is logged in if the query returned a user
+
+        } catch (Exception e) {
+            if (session.getTransaction().isActive()) {
+                session.getTransaction().rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+            HibernateUtil.shutdown();
+        }
+    }
+
     public boolean isUsernameTaken(String username) {
         session = HibernateUtil.getSessionFactory().openSession();
         try {
