@@ -2,6 +2,7 @@ package edu.virginia.sde.reviews;
 
 import javafx.scene.control.TextField;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -27,6 +28,29 @@ public class UserService {
 
         session.close();
         HibernateUtil.shutdown();
+    }
+
+    public boolean isUsernameTaken(String username) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+
+            session.getTransaction().begin();
+
+            Query query = session.createQuery("SELECT COUNT(u) FROM User u WHERE u.username = :username");
+            query.setParameter("username", username);
+            long count = (long) query.getSingleResult();
+
+            session.getTransaction().commit();
+
+            return count > 0;
+        } catch (Exception e) {
+            if (session.getTransaction().isActive()) {
+                session.getTransaction().rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 
 }

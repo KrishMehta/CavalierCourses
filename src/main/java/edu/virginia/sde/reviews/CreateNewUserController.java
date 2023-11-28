@@ -32,10 +32,17 @@ public class CreateNewUserController {
 
     @FXML
     private void handleCreateNewUser() {
+        String enteredUsername = username.getText();
         String enteredPassword = password.getText();
 
-        if (enteredPassword.length() < 8) {
-            // ChatGPT: how would I create an error message for this if the password has a length of less than 8
+        if (isUsernameTaken(enteredUsername)) {
+            //ChatGPT: help me create an error message using JavaFX for this issue
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Username Already Taken");
+            alert.setContentText("The username '" + enteredUsername + "' is already taken. Please choose a different username.");
+            alert.showAndWait();
+        } else if (enteredPassword.length() < 8) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Invalid Password");
@@ -46,6 +53,12 @@ public class CreateNewUserController {
             userService.createNewUser(username, password);
         }
     }
+
+    private boolean isUsernameTaken(String username) {
+        UserService userService = new UserService();
+        return userService.isUsernameTaken(username);
+    }
+
 
     @FXML
     private void handleBackButton(ActionEvent event) {
