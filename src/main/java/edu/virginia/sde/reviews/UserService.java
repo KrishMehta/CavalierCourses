@@ -1,7 +1,9 @@
 package edu.virginia.sde.reviews;
 
+import jakarta.persistence.PersistenceException;
 import javafx.scene.control.TextField;
 import org.hibernate.Session;
+import org.hibernate.exception.ConstraintViolationException;
 import org.hibernate.query.Query;
 
 import java.util.logging.Level;
@@ -13,21 +15,34 @@ import java.util.logging.Logger;
 
 public class UserService {
 
+    private static Session session;
+
     public void createNewUser(TextField username, TextField password) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
-        User user = new User();
-        user.setUsername(username.getText());
-        user.setPassword(password.getText());
+        try {
+            User user = new User();
+            user.setUsername(username.getText());
+            user.setPassword(password.getText());
 
-        session.persist(user);
-        session.getTransaction().commit();
+            session.persist(user);
+            session.getTransaction().commit();
 
-        session.close();
-        HibernateUtil.shutdown();
+            System.out.println(user);
+        } catch (PersistenceException e) {
+            if (e.getCause() instanceof ConstraintViolationException) {
+                // Handle unique constraint violation
+                System.out.println("Username must be unique.");
+            } else {
+                // Handle other persistence exceptions
+                e.printStackTrace();
+            }
+        } finally {
+            session.close();
+            HibernateUtil.shutdown();
+        }
     }
 
     public boolean isUsernameTaken(String username) {
@@ -54,3 +69,5 @@ public class UserService {
     }
 
 }
+
+

@@ -31,8 +31,8 @@ public class CreateNewUserController {
     private Button backButton;
 
     @FXML
-    private void handleCreateNewUser() {
-        String enteredUsername = username.getText();
+    private void handleCreateNewUser(ActionEvent event) {
+            String enteredUsername = username.getText();
         String enteredPassword = password.getText();
 
         if (isUsernameTaken(enteredUsername)) {
@@ -51,6 +51,14 @@ public class CreateNewUserController {
         } else {
             UserService userService = new UserService();
             userService.createNewUser(username, password);
+
+            Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+            successAlert.setTitle("Success");
+            successAlert.setHeaderText("Account Created");
+            successAlert.setContentText("Account was successfully created. Please log in.");
+            successAlert.showAndWait();
+
+            SceneUtil.switchScene(event, "login.fxml");
         }
     }
 
