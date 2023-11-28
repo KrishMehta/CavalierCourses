@@ -39,9 +39,6 @@ public class UserService {
                 // Handle other persistence exceptions
                 e.printStackTrace();
             }
-        } finally {
-            session.close();
-            HibernateUtil.shutdown();
         }
     }
 
