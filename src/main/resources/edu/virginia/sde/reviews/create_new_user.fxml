@@ -61,11 +61,11 @@
             <Font size="14.0" />
         </font>
     </TextField>
-    <Button fx:id="createNewUserButton" layoutX="239.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleCreateNewUser" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
+    <Button fx:id="createNewUserButton" layoutX="239.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleCreateNewUserButton" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Create New User">
     <font>
         <Font size="14.0" />
     </font>
 </Button>
-    <CheckBox fx:id="showPasswordCheckBox" layoutX="404.0" layoutY="191.0" mnemonicParsing="false" onAction="#handleShowPassword" text="Show Password" textFill="#f8f8f8" />
+    <CheckBox fx:id="showPasswordCheckBox" layoutX="404.0" layoutY="191.0" mnemonicParsing="false" onAction="#handleShowPasswordCheckBox" text="Show Password" textFill="#f8f8f8" />
    <Button fx:id="backButton" layoutX="281.0" layoutY="297.0" mnemonicParsing="false" text="Back" onAction="#handleBackButton" />
 </AnchorPane>

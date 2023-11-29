@@ -2,9 +2,8 @@ package edu.virginia.sde.reviews;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
+import javafx.scene.control.Alert.AlertType;
 
 /**
  * Class created by Krish
@@ -24,66 +23,10 @@ public class CreateNewUserController {
     @FXML
     private CheckBox showPasswordCheckBox;
 
-    @FXML
-    private Button createNewUserButton;
-
-    @FXML
-    private Button backButton;
-
-    @FXML
-    private void handleCreateNewUser(ActionEvent event) {
-            String enteredUsername = username.getText();
-        String enteredPassword = password.getText();
-
-        if (enteredUsername.isEmpty()) {
-            //ChatGPT: help me create an error message using JavaFX for this issue
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Username cannot be empty");
-            alert.setContentText("Please choose a different username.");
-            alert.showAndWait();
-        } else if (isUsernameTaken(enteredUsername)) {
-            //ChatGPT: help me create an error message using JavaFX for this issue
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Username Already Taken");
-            alert.setContentText("The username '" + enteredUsername + "' is already taken. Please choose a different username.");
-            alert.showAndWait();
-        } else if (enteredPassword.length() < 8) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Invalid Password");
-            alert.setContentText("Password must be at least 8 characters long. Please enter a new password.");
-            alert.showAndWait();
-        } else {
-            UserService userService = new UserService();
-            userService.createNewUser(username, password);
-
-            Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
-            successAlert.setTitle("Success");
-            successAlert.setHeaderText("Account Created");
-            successAlert.setContentText("Account was successfully created. Please log in.");
-            successAlert.showAndWait();
-
-            SceneUtil.switchScene(event, "login.fxml");
-        }
-    }
-
-    private boolean isUsernameTaken(String username) {
-        UserService userService = new UserService();
-        return userService.isUsernameTaken(username);
-    }
-
-
-    @FXML
-    private void handleBackButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "login.fxml");
-    }
-
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
-    // Used to make switch between visible password and hidden password
+    // Used to switch between visible password and hidden password
     @FXML
-    private void handleShowPassword(ActionEvent event) {
+    private void handleShowPasswordCheckBox() {
         if (showPasswordCheckBox.isSelected()) {
             visiblePassword.setText(password.getText());
             visiblePassword.setVisible(true);
@@ -93,6 +36,45 @@ public class CreateNewUserController {
             password.setVisible(true);
             visiblePassword.setVisible(false);
         }
+    }
+
+    @FXML
+    private void handleCreateNewUserButton(ActionEvent event) {
+        String usernameText = username.getText();
+        String passwordText = password.getText();
+
+        // AI Agent: ChatGPT
+        // Prompt: How do you display an error in JavaFX?
+        if (usernameText.isEmpty()) {
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
+                    "The username field is empty. Please choose a username.");
+            alert.display();
+        } else if (isUsernameTaken(usernameText)) {
+            Alert alert = new Alert(AlertType.ERROR, "Username Taken",
+                    "The username '" + usernameText + "' is taken. Please choose a different username.");
+            alert.display();
+        } else if (passwordText.length() < 8) {
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Password",
+                    "The password must be at least 8 characters. Please choose a new password.");
+            alert.display();
+        } else {
+            UserService userService = new UserService();
+            userService.createNewUser(username, password);
+            Alert alert = new Alert(AlertType.INFORMATION, "User Created",
+                    "User successfully created. Please log in.");
+            alert.display();
+            SceneUtil.switchScene(event, "login.fxml");
+        }
+    }
+
+    @FXML
+    private void handleBackButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    private boolean isUsernameTaken(String username) {
+        UserService userService = new UserService();
+        return userService.isUsernameTaken(username);
     }
 
 }
