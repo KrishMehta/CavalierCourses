@@ -58,8 +58,8 @@ public class UserService {
         try {
             Query<User> query = session.createQuery("SELECT user FROM User user WHERE " +
                     "user.username = :username AND user.password = :password", User.class);
-            query.setParameter("username", username);
-            query.setParameter("password", password);
+            query.setParameter("username", username.getText());
+            query.setParameter("password", password.getText());
             User user = query.uniqueResult();
             session.getTransaction().commit();
             return user != null;
