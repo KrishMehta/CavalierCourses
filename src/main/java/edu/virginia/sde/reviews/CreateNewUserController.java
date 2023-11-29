@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 
 /**
  * Class created by Krish
@@ -22,6 +23,9 @@ public class CreateNewUserController {
 
     @FXML
     private CheckBox showPasswordCheckBox;
+
+    @FXML
+    private Button closeButton;
 
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
@@ -53,6 +57,14 @@ public class CreateNewUserController {
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    // https://stackoverflow.com/questions/25037724/how-to-close-a-java-window-with-a-button-click-javafx-project
+    // How to close the application with a button
+    @FXML
+    private void handleCloseButton(ActionEvent event) {
+        Stage stage = (Stage) closeButton.getScene().getWindow();
+        stage.close();
     }
 
 }

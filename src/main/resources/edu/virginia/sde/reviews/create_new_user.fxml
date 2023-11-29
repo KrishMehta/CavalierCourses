@@ -67,5 +67,10 @@
     </font>
 </Button>
     <CheckBox fx:id="showPasswordCheckBox" layoutX="404.0" layoutY="191.0" mnemonicParsing="false" onAction="#handleShowPasswordCheckBox" text="Show Password" textFill="#f8f8f8" />
-   <Button fx:id="backButton" layoutX="281.0" layoutY="297.0" mnemonicParsing="false" text="Back" onAction="#handleBackButton" />
+   <Button fx:id="backButton" layoutX="281.0" layoutY="297.0" mnemonicParsing="false" onAction="#handleBackButton" text="Back" />
+   <Button fx:id="closeButton" layoutX="7.0" layoutY="363.0" mnemonicParsing="false" onAction="#handleCloseButton" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Close" textFill="#9d9999">
+      <font>
+         <Font size="14.0" />
+      </font>
+   </Button>
 </AnchorPane>
