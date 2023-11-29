@@ -41,8 +41,8 @@ public class CreateNewUserController {
     @FXML
     private void handleCreateNewUserButton(ActionEvent event) {
         UserService userService = new UserService();
-        boolean newUserCreated = userService.createNewUser(username, password);
-        if(newUserCreated) {
+        boolean userCreated = userService.createNewUser(username, password);
+        if (userCreated) {
             Alert alert = new Alert(AlertType.INFORMATION, "User Created",
                     "User successfully created. Please log in.");
             alert.display();
