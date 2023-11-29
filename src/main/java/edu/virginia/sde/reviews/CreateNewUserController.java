@@ -62,7 +62,7 @@ public class CreateNewUserController {
     // https://stackoverflow.com/questions/25037724/how-to-close-a-java-window-with-a-button-click-javafx-project
     // How to close the application with a button
     @FXML
-    private void handleCloseButton(ActionEvent event) {
+    private void handleCloseButton() {
         Stage stage = (Stage) closeButton.getScene().getWindow();
         stage.close();
     }
