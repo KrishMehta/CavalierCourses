@@ -9,6 +9,7 @@ import javafx.scene.control.Alert.AlertType;
 public class Alert {
 
     private final javafx.scene.control.Alert alert;
+
     private final String headerText, contentText;
 
     public Alert(AlertType alertType, String headerText, String contentText) {
@@ -23,4 +24,5 @@ public class Alert {
         alert.setContentText(contentText);
         alert.showAndWait();
     }
+
 }

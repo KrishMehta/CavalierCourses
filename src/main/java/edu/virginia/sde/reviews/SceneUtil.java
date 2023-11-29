@@ -16,11 +16,11 @@ public class SceneUtil {
 
     public static void switchScene(ActionEvent event, String path) {
         try {
-            var loader = new FXMLLoader(SceneUtil.class.getResource(path));
-            var newScene = new Scene(loader.load());
-            Stage primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            primaryStage.setScene(newScene);
-            primaryStage.show();
+            FXMLLoader loader = new FXMLLoader(SceneUtil.class.getResource(path));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
