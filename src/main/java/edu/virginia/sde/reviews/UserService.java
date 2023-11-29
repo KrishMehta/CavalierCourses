@@ -17,28 +17,50 @@ public class UserService {
 
     private static Session session;
 
-    public void createNewUser(TextField username, TextField password) {
-        Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-        session = HibernateUtil.getSessionFactory().openSession();
-        session.beginTransaction();
+    public boolean createNewUser(TextField username, TextField password) {
 
-        try {
-            User user = new User();
-            user.setUsername(username.getText());
-            user.setPassword(password.getText());
+        // AI Agent: ChatGPT
+        // Prompt: How do you display an error in JavaFX?
+        if (username.getText().isEmpty()) {
+            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid Username",
+                    "The username field is empty. Please choose a username.");
+            alert.display();
+            return false;
+        } else if (isUsernameTaken(username.getText())) {
+            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Username Taken",
+                    "The username '" + username.getText() + "' is taken. Please choose a different username.");
+            alert.display();
+            return false;
+        } else if (password.getLength() < 8) {
+            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid Password",
+                    "The password must be at least 8 characters. Please choose a new password.");
+            alert.display();
+            return false;
+        }else {
 
-            session.persist(user);
-            session.getTransaction().commit();
+            Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
 
-            System.out.println(user);
-        } catch (PersistenceException e) {
-            if (e.getCause() instanceof ConstraintViolationException) {
-                // Handle unique constraint violation
-                System.out.println("Username must be unique.");
-            } else {
-                // Handle other persistence exceptions
-                e.printStackTrace();
+            try {
+                User user = new User();
+                user.setUsername(username.getText());
+                user.setPassword(password.getText());
+
+                session.persist(user);
+                session.getTransaction().commit();
+
+                System.out.println(user);
+            } catch (PersistenceException e) {
+                if (e.getCause() instanceof ConstraintViolationException) {
+                    // Handle unique constraint violation
+                    System.out.println("Username must be unique.");
+                } else {
+                    // Handle other persistence exceptions
+                    e.printStackTrace();
+                }
             }
+            return true;
         }
     }
 
@@ -67,7 +89,7 @@ public class UserService {
         }
     }
 
-    public boolean isUsernameTaken(String username) {
+    private boolean isUsernameTaken(String username) {
         session = HibernateUtil.getSessionFactory().openSession();
         try {
 

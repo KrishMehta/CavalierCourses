@@ -40,23 +40,9 @@ public class CreateNewUserController {
 
     @FXML
     private void handleCreateNewUserButton(ActionEvent event) {
-        // AI Agent: ChatGPT
-        // Prompt: How do you display an error in JavaFX?
-        if (username.getText().isEmpty()) {
-            Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
-                    "The username field is empty. Please choose a username.");
-            alert.display();
-        } else if (isUsernameTaken(username.getText())) {
-            Alert alert = new Alert(AlertType.ERROR, "Username Taken",
-                    "The username '" + username.getText() + "' is taken. Please choose a different username.");
-            alert.display();
-        } else if (password.getLength() < 8) {
-            Alert alert = new Alert(AlertType.ERROR, "Invalid Password",
-                    "The password must be at least 8 characters. Please choose a new password.");
-            alert.display();
-        } else {
-            UserService userService = new UserService();
-            userService.createNewUser(username, password);
+        UserService userService = new UserService();
+        boolean newUserCreated = userService.createNewUser(username, password);
+        if(newUserCreated) {
             Alert alert = new Alert(AlertType.INFORMATION, "User Created",
                     "User successfully created. Please log in.");
             alert.display();
@@ -67,11 +53,6 @@ public class CreateNewUserController {
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
-    }
-
-    private boolean isUsernameTaken(String username) {
-        UserService userService = new UserService();
-        return userService.isUsernameTaken(username);
     }
 
 }
