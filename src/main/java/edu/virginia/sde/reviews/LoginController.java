@@ -4,10 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import javax.swing.*;
@@ -77,7 +74,11 @@ public class LoginController {
         if (loggedIn) {
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
-            System.out.println("Could not log in. Please try again.");
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Incorrect Username or Password");
+            alert.setContentText("Please try again.");
+            alert.showAndWait();
         }
     }
 
