@@ -47,6 +47,9 @@ public class LoginController {
 
     @FXML
     private void handleLogInButton(ActionEvent event) {
+        if (showPasswordCheckBox.isSelected()) {
+            password.setText(visiblePassword.getText());
+        }
         UserService userService = new UserService();
         boolean loggedIn = userService.logInUser(username, password);
         if (loggedIn) {
