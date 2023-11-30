@@ -49,7 +49,27 @@ public class CourseSearchController {
     @FXML
     private void handleAddCourseButton() {
         Dialog<ButtonType> popup = createPopUp();
-        popup.showAndWait();
+        Optional<ButtonType> result = popup.showAndWait();
+        if (result.isPresent() && result.get().getButtonData() == ButtonBar.ButtonData.OK_DONE) {
+            GridPane grid = (GridPane) popup.getDialogPane().getContent();
+            TextField subjectField = (TextField) grid.getChildren().get(1);
+            TextField numberField = (TextField) grid.getChildren().get(3);
+            TextField titleField = (TextField) grid.getChildren().get(5);
+
+            String subject = subjectField.getText();
+            String number = numberField.getText();
+            String title = titleField.getText();
+
+            /*
+            if (isValidInput(subject, number, title)) {
+                // Add course to the database or list
+                addCourse(subject, number, title);
+            } else {
+                // Show an error message
+                showAlert("Invalid Input", "Please enter valid course details.");
+            }
+            */
+        }
     }
 
     private Dialog<ButtonType> createPopUp() {
