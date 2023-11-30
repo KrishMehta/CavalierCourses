@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -21,15 +22,6 @@ public class CourseSearchController {
     private TableColumn<Course, Double> ratingColumn;
 
     @FXML
-    private MenuBar menuBar;
-
-    @FXML
-    private Menu logOutMenu;
-
-    @FXML
-    private Menu myReviewsMenu;
-
-    @FXML
     private TextField subject;
 
     @FXML
@@ -43,5 +35,11 @@ public class CourseSearchController {
 
     @FXML
     private Button addCourseButton;
+
+    @FXML
+    private Button myReviewsButton;
+
+    @FXML
+    private Button logOutButton;
 
 }
