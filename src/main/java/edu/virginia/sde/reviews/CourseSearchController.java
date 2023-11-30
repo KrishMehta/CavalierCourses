@@ -70,6 +70,7 @@ public class CourseSearchController {
                 CourseService service = new CourseService();
                 boolean courseAdded = service.addCourse(subject, number, title);
                 if (courseAdded) {
+                    populateTable();
                     popup.close();
                     }
             } else {
