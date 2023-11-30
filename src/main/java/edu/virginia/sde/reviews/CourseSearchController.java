@@ -2,7 +2,11 @@ package edu.virginia.sde.reviews;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+
+import java.util.Optional;
 
 public class CourseSearchController {
 
@@ -42,15 +46,47 @@ public class CourseSearchController {
     @FXML
     private Button logOutButton;
 
-    @FXML
-    private void handleLogOutButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "login.fxml");
+    private Dialog<ButtonType> createPopUp() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Add Course");
+
+        ButtonType addButton = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(addButton, cancelButton);
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 100, 10, 20));
+
+        TextField subject = new TextField();
+        subject.setPromptText("CS");
+        TextField number = new TextField();
+        number.setPromptText("3140");
+        TextField title = new TextField();
+        title.setPromptText("Software Development Essentials");
+
+        grid.add(new Label("Course Subject:"), 0, 0);
+        grid.add(subject, 1, 0);
+        grid.add(new Label("Course Number:"), 0, 1);
+        grid.add(number, 1, 1);
+        grid.add(new Label("Course Title:"), 0, 2);
+        grid.add(title, 1, 2);
+
+        dialog.getDialogPane().setContent(grid);
+
+        return dialog;
     }
 
     @FXML
     private void handleMyReviewsButton(ActionEvent event) {
         // TODO: Create my_reviews.fxml
         SceneUtil.switchScene(event, "my_reviews.fxml");
+    }
+
+    @FXML
+    private void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
     }
 
 }
