@@ -15,7 +15,7 @@ public class Course {
     private String subject;
 
     @Column(name = "NUMBER", nullable = false)
-    private int number;
+    private String number;
 
     @Column(name = "NAME", nullable = false)
     private String name;
@@ -26,7 +26,7 @@ public class Course {
     public Course() {
     }
 
-    public Course(int id, String subject, int number, String name, double rating) {
+    public Course(int id, String subject, String number, String name, double rating) {
         this.id = id;
         this.subject = subject;
         this.number = number;
@@ -50,11 +50,11 @@ public class Course {
         this.subject = subject;
     }
 
-    public int getNumber() {
+    public String getNumber() {
         return number;
     }
 
-    public void setNumber(int number) {
+    public void setNumber(String number) {
         this.number = number;
     }
 
