@@ -35,12 +35,12 @@
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="logOutButton" mnemonicParsing="false" text="Log Out" textAlignment="CENTER">
+      <Button fx:id="myReviewsButton" layoutX="67.0" mnemonicParsing="false" text="My Reviews Button" textAlignment="CENTER">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="myReviewsButton" layoutX="67.0" mnemonicParsing="false" text="My Reviews Button" textAlignment="CENTER">
+      <Button fx:id="logOutButton" mnemonicParsing="false" onAction="#handleLogOutButton" text="Log Out" textAlignment="CENTER">
          <font>
             <Font size="14.0" />
          </font>

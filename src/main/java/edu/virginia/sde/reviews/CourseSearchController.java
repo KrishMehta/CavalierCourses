@@ -42,4 +42,9 @@ public class CourseSearchController {
     @FXML
     private Button logOutButton;
 
+    @FXML
+    private void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
+    }
+
 }
