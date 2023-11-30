@@ -52,7 +52,7 @@ public class LoginController {
         if (loggedIn) {
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
-            Alert alert = new Alert(AlertType.ERROR, "Invalid Account",
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Credentials",
                     "The username or password entered is incorrect.");
             alert.display();
         }
