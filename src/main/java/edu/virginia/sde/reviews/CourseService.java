@@ -18,7 +18,7 @@ public class CourseService {
     public boolean addCourse(String subject, String number, String name) {
         if (doesCourseAlreadyExist(subject, number, name)) {
             Alert alert = new Alert(AlertType.ERROR, "Course already exists",
-                    "The course" + subject + " " + number + ": " + name + " already exists.");
+                    "The course " + subject + " " + number + ": " + name + " already exists.");
             alert.display();
             return false;
         } else {
