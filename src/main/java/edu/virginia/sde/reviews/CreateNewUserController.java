@@ -44,6 +44,9 @@ public class CreateNewUserController {
 
     @FXML
     private void handleCreateNewUserButton(ActionEvent event) {
+        if (showPasswordCheckBox.isSelected()) {
+            password.setText(visiblePassword.getText());
+        }
         UserService userService = new UserService();
         boolean userCreated = userService.createNewUser(username, password);
         if (userCreated) {
