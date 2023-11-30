@@ -21,14 +21,14 @@
                 <TableColumn fx:id="ratingColumn" editable="false" prefWidth="117.0" text="Rating" />
             </columns>
         </TableView>
-      <MenuBar fx:id="menu">
+      <MenuBar fx:id="menuBar">
         <menus>
-          <Menu fx:id="logOutButton" mnemonicParsing="false" text="Log Out">
+          <Menu fx:id="logOutMenu" mnemonicParsing="false" text="Log Out">
             <items>
               <MenuItem mnemonicParsing="false" text="Close" />
             </items>
           </Menu>
-          <Menu fx:id="myReviewsButton" mnemonicParsing="false" text="My Reviews">
+          <Menu fx:id="myReviewsMenu" mnemonicParsing="false" text="My Reviews">
             <items>
               <MenuItem mnemonicParsing="false" text="Delete" />
             </items>
