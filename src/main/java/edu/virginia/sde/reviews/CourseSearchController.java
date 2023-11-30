@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.control.Alert.AlertType;
 
 import java.util.Optional;
 
@@ -60,17 +61,24 @@ public class CourseSearchController {
             String number = numberField.getText();
             String title = titleField.getText();
 
-            /*
             if (isValidInput(subject, number, title)) {
                 // Add course to the database or list
-                addCourse(subject, number, title);
+                CourseService service = new CourseService();
+                boolean courseAdded = service.addCourse(subject, number, title);
+                if (courseAdded) {
+                    popup.close();
+                    }
             } else {
                 // Show an error message
-                showAlert("Invalid Input", "Please enter valid course details.");
+                Alert alert = new Alert(AlertType.ERROR, "Invalid input",
+                "Invalid Input. Please enter valid course details.");
+                alert.display();
             }
-            */
+
         }
     }
+
+
 
     private Dialog<ButtonType> createPopUp() {
         Dialog<ButtonType> dialog = new Dialog<>();
@@ -113,6 +121,10 @@ public class CourseSearchController {
     @FXML
     private void handleLogOutButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    private boolean isValidInput(String subject, String number, String title) {
+        return subject.length() <= 4 && number.length() == 4 && title.length() <= 50;
     }
 
 }
