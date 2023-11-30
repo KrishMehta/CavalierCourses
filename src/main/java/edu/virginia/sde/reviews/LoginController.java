@@ -51,8 +51,8 @@ public class LoginController {
         if (loggedIn) {
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
-            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid account",
-                    "This account does not exist. Please create a new user.");
+            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid login information",
+                    "Check username/password or create a new account.");
             alert.display();
         }
     }
