@@ -46,6 +46,12 @@ public class CourseSearchController {
     @FXML
     private Button logOutButton;
 
+    @FXML
+    private void handleAddCourseButton() {
+        Dialog<ButtonType> popup = createPopUp();
+        popup.showAndWait();
+    }
+
     private Dialog<ButtonType> createPopUp() {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Add Course");

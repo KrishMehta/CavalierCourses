@@ -30,7 +30,7 @@
          <font>
             <Font size="14.0" />
          </font></Button>
-      <Button fx:id="addCourseButton" layoutX="487.0" layoutY="25.0" mnemonicParsing="false" text="Add Course" textAlignment="CENTER">
+      <Button fx:id="addCourseButton" layoutX="487.0" layoutY="25.0" mnemonicParsing="false" onAction="#handleAddCourseButton" text="Add Course" textAlignment="CENTER">
          <font>
             <Font size="14.0" />
          </font>
