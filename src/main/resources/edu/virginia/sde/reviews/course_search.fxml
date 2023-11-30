@@ -18,15 +18,15 @@
                 <TableColumn fx:id="ratingColumn" editable="false" prefWidth="117.0" text="Rating" />
             </columns>
         </TableView>
-        <TextField fx:id="subject" alignment="CENTER" layoutX="25.0" layoutY="69.0" prefHeight="26.0" prefWidth="160.0" promptText="Course Subject" />
-        <TextField fx:id="number" alignment="CENTER" layoutX="185.0" layoutY="69.0" promptText="Course Number" />
-        <TextField fx:id="title" alignment="CENTER" layoutX="345.0" layoutY="69.0" promptText="Course Title" />
+        <TextField fx:id="subject" alignment="CENTER" layoutX="25.0" layoutY="70.0" promptText="Course Subject" />
+        <TextField fx:id="number" alignment="CENTER" layoutX="190.0" layoutY="70.0" promptText="Course Number" />
+        <TextField fx:id="title" alignment="CENTER" layoutX="350.0" layoutY="70.0" promptText="Course Title" />
         <Text fill="#e57200" layoutX="226.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Search" textAlignment="CENTER">
             <font>
                 <Font size="24.0" />
             </font>
         </Text>
-        <Button fx:id="searchButton" layoutX="515.0" layoutY="69.0" mnemonicParsing="false" text="Search" textAlignment="CENTER">
+        <Button fx:id="searchButton" layoutX="518.0" layoutY="68.0" mnemonicParsing="false" text="Search" textAlignment="CENTER">
          <font>
             <Font size="14.0" />
          </font></Button>
