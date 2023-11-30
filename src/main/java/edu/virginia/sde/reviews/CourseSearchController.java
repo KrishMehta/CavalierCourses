@@ -47,4 +47,10 @@ public class CourseSearchController {
         SceneUtil.switchScene(event, "login.fxml");
     }
 
+    @FXML
+    private void handleMyReviewsButton(ActionEvent event) {
+        // TODO: Create my_reviews.fxml
+        SceneUtil.switchScene(event, "my_reviews.fxml");
+    }
+
 }
