@@ -1,10 +1,14 @@
 package edu.virginia.sde.reviews;
 
-import javafx.scene.control.TextField;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import javafx.collections.ObservableList;
 import org.hibernate.Session;
 import javafx.scene.control.Alert.AlertType;
 import org.hibernate.query.Query;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -57,6 +61,15 @@ public class CourseService {
             throw e;
         }
 
+    }
+    public List<Course> getAllCourses() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            String hql = "FROM Course";
+            return session.createQuery(hql, Course.class).getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
     }
 
 

@@ -1,12 +1,16 @@
 package edu.virginia.sde.reviews;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Alert.AlertType;
 
+import java.util.List;
 import java.util.Optional;
 
 public class CourseSearchController {
@@ -57,7 +61,7 @@ public class CourseSearchController {
             TextField numberField = (TextField) grid.getChildren().get(3);
             TextField titleField = (TextField) grid.getChildren().get(5);
 
-            String subject = subjectField.getText();
+            String subject = subjectField.getText().toUpperCase();
             String number = numberField.getText();
             String title = titleField.getText();
 
@@ -125,6 +129,24 @@ public class CourseSearchController {
 
     private boolean isValidInput(String subject, String number, String title) {
         return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50;
+    }
+
+    @FXML
+    private void initialize() {
+        populateTable();
+    }
+
+    public void populateTable() {
+        CourseService courseService = new CourseService();
+        List<Course> allCourses = courseService.getAllCourses();
+        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
+
+        subjectColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("subject"));
+        numberColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("number"));
+        titleColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
+        table.setItems(observableList);
+
+
     }
 
 }
