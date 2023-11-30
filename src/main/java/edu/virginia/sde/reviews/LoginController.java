@@ -2,6 +2,7 @@ package edu.virginia.sde.reviews;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
@@ -51,8 +52,8 @@ public class LoginController {
         if (loggedIn) {
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
-            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Invalid account",
-                    "This account does not exist. Please create a new user.");
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Account",
+                    "The username or password entered is incorrect.");
             alert.display();
         }
     }

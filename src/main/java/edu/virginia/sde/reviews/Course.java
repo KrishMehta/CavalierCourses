@@ -11,24 +11,24 @@ public class Course {
     @Column(name = "ID")
     private int id;
 
-    @Column(name = "COURSE_SUBJECT_MNEMONIC", nullable = false)
-    private String mnemonic;
+    @Column(name = "SUBJECT", nullable = false)
+    private String subject;
 
-    @Column(name = "COURSE_NUMBER", nullable = false)
+    @Column(name = "NUMBER", nullable = false)
     private int number;
 
-    @Column(name = "COURSE_NAME", nullable = false)
+    @Column(name = "NAME", nullable = false)
     private String name;
 
-    @Column(name = "AVERAGE_COURSE_REVIEW_RATING", nullable = true)
+    @Column(name = "RATING")
     private double rating;
 
     public Course() {
     }
 
-    public Course(int id, String mnemonic, int number, String name, double rating) {
+    public Course(int id, String subject, int number, String name, double rating) {
         this.id = id;
-        this.mnemonic = mnemonic;
+        this.subject = subject;
         this.number = number;
         this.name = name;
         this.rating = rating;
@@ -42,12 +42,12 @@ public class Course {
         this.id = id;
     }
 
-    public String getMnemonic() {
-        return mnemonic;
+    public String getSubject() {
+        return subject;
     }
 
-    public void setMnemonic(String mnemonic) {
-        this.mnemonic = mnemonic;
+    public void setSubject(String subject) {
+        this.subject = subject;
     }
 
     public int getNumber() {
@@ -78,7 +78,7 @@ public class Course {
     public String toString() {
         return "Course{" +
                 "id=" + id +
-                ", mnemonic='" + mnemonic + '\'' +
+                ", subject='" + subject + '\'' +
                 ", number=" + number +
                 ", name='" + name + '\'' +
                 ", rating=" + rating +
