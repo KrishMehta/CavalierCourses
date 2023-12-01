@@ -48,8 +48,8 @@ public class CreateNewUserController {
             password.setText(visiblePassword.getText());
         }
         UserService userService = new UserService();
-        boolean userCreated = userService.createNewUser(username, password);
-        if (userCreated) {
+        User user = userService.createNewUser(username, password);
+        if (user != null) {
             Alert alert = new Alert(AlertType.INFORMATION, "User Created",
                     "User successfully created. Please log in.");
             alert.display();

@@ -16,24 +16,24 @@ public class UserService {
 
     private static Session session;
 
-    public boolean createNewUser(TextField username, TextField password) {
+    public User createNewUser(TextField username, TextField password) {
         // AI Agent: ChatGPT
         // Prompt: How do you display an error in JavaFX?
         if (username.getText().isEmpty()) {
             Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
                     "The username field is empty. Please choose a username.");
             alert.display();
-            return false;
+            return null;
         } else if (isUsernameTaken(username.getText())) {
             Alert alert = new Alert(AlertType.ERROR, "Username Taken",
                     "The username '" + username.getText() + "' is taken. Please choose a different username.");
             alert.display();
-            return false;
+            return null;
         } else if (password.getLength() < 8) {
             Alert alert = new Alert(AlertType.ERROR, "Invalid Password",
                     "The password must be at least 8 characters. Please choose a new password.");
             alert.display();
-            return false;
+            return null;
         } else {
             Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
             session = HibernateUtil.getSessionFactory().openSession();
@@ -46,7 +46,7 @@ public class UserService {
             session.persist(user);
             session.getTransaction().commit();
 
-            return true;
+            return user;
         }
     }
 
