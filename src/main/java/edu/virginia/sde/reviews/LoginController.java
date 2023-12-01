@@ -30,6 +30,13 @@ public class LoginController {
     @FXML
     private Button closeButton;
 
+    private static int userID;
+
+    public static int getUserID() {
+        return userID;
+    }
+
+
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
     @FXML
@@ -53,6 +60,7 @@ public class LoginController {
         UserService userService = new UserService();
         User user = userService.logInUser(username, password);
         if (user != null) {
+            userID = user.getId();
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
             Alert alert = new Alert(AlertType.ERROR, "Invalid Credentials",
