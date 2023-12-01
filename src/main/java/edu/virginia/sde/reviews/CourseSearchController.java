@@ -118,7 +118,7 @@ public class CourseSearchController {
     }
 
     private boolean isValidInput(String subject, String number, String title) {
-        return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50;
+        return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50 && !title.isEmpty();
     }
 
     public void populateTable() {
