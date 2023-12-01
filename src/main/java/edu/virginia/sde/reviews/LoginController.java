@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -29,6 +30,12 @@ public class LoginController {
 
     @FXML
     private Button closeButton;
+
+    @FXML
+    private AnchorPane pane;
+
+    @FXML
+    private Button loginButton;
 
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
@@ -74,4 +81,5 @@ public class LoginController {
         stage.close();
     }
 
-}
+
+    }

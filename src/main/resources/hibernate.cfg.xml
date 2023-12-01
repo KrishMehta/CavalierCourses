@@ -32,5 +32,6 @@
         <!-- The list of classes that are Entity objects which we want to connect to the database -->
          <mapping class="edu.virginia.sde.reviews.User"/>
         <mapping class="edu.virginia.sde.reviews.Course"/>
+        <mapping class="edu.virginia.sde.reviews.Review"/>
     </session-factory>
 </hibernate-configuration>

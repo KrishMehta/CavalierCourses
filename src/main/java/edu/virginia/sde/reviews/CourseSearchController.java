@@ -5,12 +5,17 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -52,9 +57,20 @@ public class CourseSearchController {
     @FXML
     private Button logOutButton;
 
+    private int selectedCourseId;
+
     @FXML
     private void initialize() {
         populateTable();
+
+        // AI Agent: ChatGPT
+        // Prompt: How to retrieve the primary keys of a tableView when clicking on a row
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                selectedCourseId = newSelection.getId();
+                switchToMyReviewsScene();
+            }
+        });
     }
 
     @FXML
@@ -163,4 +179,21 @@ public class CourseSearchController {
         });
         table.setItems(filteredList);
     }
+
+    private void switchToMyReviewsScene() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("course_reviews.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            CourseReviewsController controller = loader.getController();
+            controller.setCourseID(selectedCourseId);
+
+            Stage stage = (Stage) table.getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
