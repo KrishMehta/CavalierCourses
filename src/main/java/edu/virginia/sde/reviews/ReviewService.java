@@ -11,7 +11,7 @@ import java.util.logging.Logger;
 
 public class ReviewService {
 
-    public boolean changeReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
+    public boolean saveReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
@@ -23,7 +23,7 @@ public class ReviewService {
         review.setCourse(course);
         review.setReviewer(reviewer);
 
-        session.persist(course);
+        session.persist(review);
         session.getTransaction().commit();
 
         return true;

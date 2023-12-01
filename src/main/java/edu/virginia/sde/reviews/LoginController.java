@@ -36,7 +36,6 @@ public class LoginController {
         return userID;
     }
 
-
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
     @FXML
