@@ -4,13 +4,10 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
-import javafx.scene.control.Button;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.text.Text;
 
-import javax.swing.text.TableView;
+import java.sql.Timestamp;
 
 public class CourseReviewsController {
 
@@ -18,19 +15,19 @@ public class CourseReviewsController {
     private Text course;
 
     @FXML
-    private TableView table;
+    private TableView<Review> table;
 
     @FXML
-    private TableColumn ratingColumn;
+    private TableColumn<Review, Double> ratingColumn;
 
     @FXML
-    private TableColumn commentColumn;
+    private TableColumn<Review, String> commentColumn;
 
     @FXML
-    private TableColumn timestampColumn;
+    private TableColumn<Review, Timestamp> timestampColumn;
 
     @FXML
-    private BarChart barChart;
+    private BarChart<Double, Double> barChart;
 
     @FXML
     private CategoryAxis ratingAxis;
@@ -64,5 +61,15 @@ public class CourseReviewsController {
 
     @FXML
     private Button backButton;
+
+    public int courseID;
+
+    public int getCourseID() {
+        return courseID;
+    }
+
+    public void setCourseID(int courseID) {
+        this.courseID = courseID;
+    }
 
 }
