@@ -1,5 +1,9 @@
 package edu.virginia.sde.reviews;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import javafx.collections.ObservableList;
+import org.hibernate.Session;
 import javafx.scene.control.Alert.AlertType;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
@@ -14,8 +18,6 @@ public class CourseService {
 
     private static Session session;
 
-
-
     public boolean addCourse(String subject, String number, String name) {
         if (doesCourseAlreadyExist(subject, number, name)) {
             Alert alert = new Alert(AlertType.ERROR, "Course already exists",
@@ -29,7 +31,7 @@ public class CourseService {
 
             Course course = new Course();
             course.setSubject(subject);
-            course.setNumber(Integer.parseInt(number));
+            course.setNumber(number);
             course.setName(name);
 
             session.persist(course);
@@ -44,7 +46,7 @@ public class CourseService {
         try {
             session.beginTransaction();
             Query<Long> query = session.createQuery("SELECT COUNT(course) FROM Course course WHERE " +
-                    "course.subject = :subject AND course.number = :number AND course.name = :name" , Long.class);
+                    "course.subject = :subject AND course.number = :number AND course.name = :name", Long.class);
             query.setParameter("subject", subject);
             query.setParameter("number", number);
             query.setParameter("name", name);
@@ -69,6 +71,5 @@ public class CourseService {
         }
     }
 
-
-    }
+}
 

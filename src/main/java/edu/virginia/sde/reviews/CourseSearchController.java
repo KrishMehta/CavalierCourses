@@ -52,6 +52,11 @@ public class CourseSearchController {
     private Button logOutButton;
 
     @FXML
+    private void initialize() {
+        populateTable();
+    }
+
+    @FXML
     private void handleAddCourseButton() {
         Dialog<ButtonType> popup = createPopUp();
         Optional<ButtonType> result = popup.showAndWait();
@@ -66,23 +71,19 @@ public class CourseSearchController {
             String title = titleField.getText();
 
             if (isValidInput(subject, number, title)) {
-                // Add course to the database or list
                 CourseService service = new CourseService();
                 boolean courseAdded = service.addCourse(subject, number, title);
                 if (courseAdded) {
+                    populateTable();
                     popup.close();
-                    }
+                }
             } else {
-                // Show an error message
-                Alert alert = new Alert(AlertType.ERROR, "Invalid input",
-                "Invalid Input. Please enter valid course details.");
+                Alert alert = new Alert(AlertType.ERROR, "Invalid Input",
+                        "Please enter valid course details.");
                 alert.display();
             }
-
         }
     }
-
-
 
     private Dialog<ButtonType> createPopUp() {
         Dialog<ButtonType> dialog = new Dialog<>();
@@ -116,6 +117,21 @@ public class CourseSearchController {
         return dialog;
     }
 
+    private boolean isValidInput(String subject, String number, String title) {
+        return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50;
+    }
+
+    public void populateTable() {
+        CourseService courseService = new CourseService();
+        List<Course> allCourses = courseService.getAllCourses();
+        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
+
+        subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
+        numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+        titleColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        table.setItems(observableList);
+    }
+
     @FXML
     private void handleMyReviewsButton(ActionEvent event) {
         // TODO: Create my_reviews.fxml
@@ -125,28 +141,6 @@ public class CourseSearchController {
     @FXML
     private void handleLogOutButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
-    }
-
-    private boolean isValidInput(String subject, String number, String title) {
-        return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50;
-    }
-
-    @FXML
-    private void initialize() {
-        populateTable();
-    }
-
-    public void populateTable() {
-        CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
-
-        subjectColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("subject"));
-        numberColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("number"));
-        titleColumn.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
-        table.setItems(observableList);
-
-
     }
 
 }
