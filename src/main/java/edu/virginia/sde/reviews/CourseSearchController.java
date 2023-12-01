@@ -7,7 +7,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -45,18 +44,6 @@ public class CourseSearchController {
     @FXML
     private TextField title;
 
-    @FXML
-    private Button searchButton;
-
-    @FXML
-    private Button addCourseButton;
-
-    @FXML
-    private Button myReviewsButton;
-
-    @FXML
-    private Button logOutButton;
-
     private int selectedCourseId;
 
     @FXML
@@ -71,6 +58,26 @@ public class CourseSearchController {
                 switchToMyReviewsScene();
             }
         });
+    }
+
+    @FXML
+    private void handleSearchButton() {
+        String subjectText = subject.getText().toLowerCase();
+        String numberText = number.getText().toLowerCase();
+        String titleText = title.getText().toLowerCase();
+
+        CourseService courseService = new CourseService();
+        List<Course> allCourses = courseService.getAllCourses();
+        ObservableList<Course> masterList = FXCollections.observableArrayList(allCourses);
+
+        FilteredList<Course> filteredList = new FilteredList<>(masterList, course -> {
+            boolean subjectMatches = subjectText.isEmpty() || course.getSubject().toLowerCase().equals(subjectText);
+            boolean numberMatches = numberText.isEmpty() || course.getNumber().toLowerCase().equals(numberText);
+            boolean titleMatches = titleText.isEmpty() || course.getName().toLowerCase().contains(titleText);
+
+            return subjectMatches && numberMatches && titleMatches;
+        });
+        table.setItems(filteredList);
     }
 
     @FXML
@@ -158,26 +165,6 @@ public class CourseSearchController {
     @FXML
     private void handleLogOutButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
-    }
-
-    @FXML
-    private void handleSearchButton(ActionEvent event) {
-        String subjectText = subject.getText().toLowerCase();
-        String numberText = number.getText().toLowerCase();
-        String titleText = title.getText().toLowerCase();
-
-        CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> masterList = FXCollections.observableArrayList(allCourses);
-
-        FilteredList<Course> filteredList = new FilteredList<>(masterList, course -> {
-            boolean subjectMatches = subjectText.isEmpty() || course.getSubject().toLowerCase().equals(subjectText);
-            boolean numberMatches = numberText.isEmpty() || course.getNumber().toLowerCase().equals(numberText);
-            boolean titleMatches = titleText.isEmpty() || course.getName().toLowerCase().contains(titleText);
-
-            return subjectMatches && numberMatches && titleMatches;
-        });
-        table.setItems(filteredList);
     }
 
     private void switchToMyReviewsScene() {

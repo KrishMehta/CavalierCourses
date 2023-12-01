@@ -31,12 +31,6 @@ public class LoginController {
     @FXML
     private Button closeButton;
 
-    @FXML
-    private AnchorPane pane;
-
-    @FXML
-    private Button loginButton;
-
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
     @FXML
@@ -81,5 +75,4 @@ public class LoginController {
         stage.close();
     }
 
-
-    }
+}

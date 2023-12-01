@@ -97,5 +97,6 @@ public class Course {
                 ", rating=" + rating +
                 '}';
     }
+
 }
 
