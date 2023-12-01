@@ -1,16 +1,18 @@
 package edu.virginia.sde.reviews;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Text;
-import org.hibernate.Session;
-import org.hibernate.query.Query;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 public class CourseReviewsController {
 
@@ -71,11 +73,24 @@ public class CourseReviewsController {
         Course courseSelected = courseService.getCourse();
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
+
+        populateTable();
     }
 
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "course_search.fxml");
+    }
+
+    private void populateTable() {
+        ReviewService reviewService = new ReviewService();
+        List<Review> allReviews = reviewService.getAllReviews();
+        ObservableList<Review> observableList = FXCollections.observableArrayList(allReviews);
+
+        ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
+        commentColumn.setCellValueFactory(new PropertyValueFactory<>("comment"));
+        timestampColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
+        table.setItems(observableList);
     }
 
 }
