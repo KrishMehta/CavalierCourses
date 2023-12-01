@@ -67,13 +67,10 @@ public class CourseReviewsController {
 
     @FXML
     private void initialize() {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Query<Course> query = session.createQuery("FROM Course course WHERE course.id = :id", Course.class);
-            query.setParameter("id", CourseSearchController.getCourseID());
-            Course coursePicked = query.getSingleResult();
-            String courseTitle = coursePicked.getSubject() + " " + coursePicked.getNumber() + ": " + coursePicked.getName();
-            course.setText(courseTitle);
-        }
+        CourseService courseService = new CourseService();
+        Course courseSelected = courseService.getCourse();
+        String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
+        course.setText(courseTitle);
     }
 
     @FXML
