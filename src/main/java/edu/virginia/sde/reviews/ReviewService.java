@@ -3,25 +3,23 @@ package edu.virginia.sde.reviews;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
+import java.sql.Timestamp;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class ReviewService {
-    private static Session session;
 
-    public boolean changeReview(int rating, Date timestamp, String comments, Course course, User reviewer) {
-
+    public boolean changeReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-        session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
         Review review = new Review();
         review.setRating(rating);
+        review.setComment(comment);
         review.setTimestamp(timestamp);
-        review.setComments(comments);
         review.setCourse(course);
         review.setReviewer(reviewer);
 

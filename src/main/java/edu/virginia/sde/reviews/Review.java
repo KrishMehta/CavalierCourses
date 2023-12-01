@@ -2,7 +2,7 @@ package edu.virginia.sde.reviews;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.sql.Timestamp;
 
 @Entity
 @Table(name = "REVIEWS")
@@ -14,13 +14,13 @@ public class Review {
     private int id;
 
     @Column(name = "RATING", nullable = false)
-    private int rating;
+    private double rating;
+
+    @Column(name = "COMMENT")
+    private String comment;
 
     @Column(name = "TIMESTAMP", nullable = false)
-    private Date timestamp;
-
-    @Column(name = "COMMENTS")
-    private String comments;
+    private Timestamp timestamp;
 
     @ManyToOne
     @JoinColumn(name = "COURSE_ID", nullable = false) //UNSURE ABOUT THIS
@@ -33,11 +33,11 @@ public class Review {
     public Review() {
     }
 
-    public Review(int id, int rating, Date timestamp, String comments, Course course, User reviewer) {
+    public Review(int id, double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
         this.id = id;
         this.rating = rating;
+        this.comment = comment;
         this.timestamp = timestamp;
-        this.comments = comments;
         this.course = course;
         this.reviewer = reviewer;
     }
@@ -50,7 +50,27 @@ public class Review {
         this.id = id;
     }
 
-    public void setTimestamp(Date timestamp) {
+    public double getRating() {
+        return rating;
+    }
+
+    public void setRating(double rating) {
+        this.rating = rating;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public Timestamp getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Timestamp timestamp) {
         this.timestamp = timestamp;
     }
 
@@ -62,26 +82,6 @@ public class Review {
         this.course = course;
     }
 
-    public int getRating() {
-        return rating;
-    }
-
-    public void setRating(int rating) {
-        this.rating = rating;
-    }
-
-    public Date getTimestamp() {
-        return timestamp;
-    }
-
-    public String getComments() {
-        return comments;
-    }
-
-    public void setComments(String comments) {
-        this.comments = comments;
-    }
-
     public User getReviewer() {
         return reviewer;
     }
@@ -89,4 +89,5 @@ public class Review {
     public void setReviewer(User reviewer) {
         this.reviewer = reviewer;
     }
+
 }
