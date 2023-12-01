@@ -7,6 +7,8 @@ import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
 
 import java.sql.Timestamp;
 
@@ -63,14 +65,15 @@ public class CourseReviewsController {
     @FXML
     private Button backButton;
 
-    public int courseID;
-
-    public int getCourseID() {
-        return courseID;
-    }
-
-    public void setCourseID(int courseID) {
-        this.courseID = courseID;
+    @FXML
+    private void initialize() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<Course> query = session.createQuery("FROM Course course WHERE course.id = :id", Course.class);
+            query.setParameter("id", CourseSearchController.getCourseID());
+            Course coursePicked = query.getSingleResult();
+            String courseTitle = coursePicked.getSubject() + " " + coursePicked.getNumber() + ": " + coursePicked.getName();
+            course.setText(courseTitle);
+        }
     }
 
     @FXML
