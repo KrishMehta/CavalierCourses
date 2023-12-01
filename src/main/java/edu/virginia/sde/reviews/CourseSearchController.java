@@ -2,6 +2,7 @@ package edu.virginia.sde.reviews;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -118,7 +119,7 @@ public class CourseSearchController {
     }
 
     private boolean isValidInput(String subject, String number, String title) {
-        return subject.length() <= 4 && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50;
+        return subject.length() <= 4 && !subject.isEmpty() && number.length() == 4 && number.matches("[0-9]+") && title.length() <= 50 && !title.isEmpty();
     }
 
     public void populateTable() {
@@ -143,4 +144,23 @@ public class CourseSearchController {
         SceneUtil.switchScene(event, "login.fxml");
     }
 
+    @FXML
+    private void handleSearchButton(ActionEvent event) {
+        String subjectText = subject.getText().toLowerCase();
+        String numberText = number.getText().toLowerCase();
+        String titleText = title.getText().toLowerCase();
+
+        CourseService courseService = new CourseService();
+        List<Course> allCourses = courseService.getAllCourses();
+        ObservableList<Course> masterList = FXCollections.observableArrayList(allCourses);
+
+        FilteredList<Course> filteredList = new FilteredList<>(masterList, course -> {
+            boolean subjectMatches = subjectText.isEmpty() || course.getSubject().toLowerCase().equals(subjectText);
+            boolean numberMatches = numberText.isEmpty() || course.getNumber().toLowerCase().equals(numberText);
+            boolean titleMatches = titleText.isEmpty() || course.getName().toLowerCase().contains(titleText);
+
+            return subjectMatches && numberMatches && titleMatches;
+        });
+        table.setItems(filteredList);
+    }
 }
