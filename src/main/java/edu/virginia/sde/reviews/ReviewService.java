@@ -51,6 +51,16 @@ public class ReviewService {
         }
     }
 
+    public List<Review> getAllReviews() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            String hql = "FROM Review";
+            return session.createQuery(hql, Review.class).getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
+
 }
 
 
