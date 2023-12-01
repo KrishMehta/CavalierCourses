@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
@@ -70,6 +71,11 @@ public class CourseReviewsController {
 
     public void setCourseID(int courseID) {
         this.courseID = courseID;
+    }
+
+    @FXML
+    private void handleBackButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "course_search.fxml");
     }
 
 }
