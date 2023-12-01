@@ -7,7 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -52,8 +51,8 @@ public class LoginController {
             password.setText(visiblePassword.getText());
         }
         UserService userService = new UserService();
-        boolean loggedIn = userService.logInUser(username, password);
-        if (loggedIn) {
+        User user = userService.logInUser(username, password);
+        if (user != null) {
             SceneUtil.switchScene(event, "course_search.fxml");
         } else {
             Alert alert = new Alert(AlertType.ERROR, "Invalid Credentials",

@@ -50,7 +50,7 @@ public class UserService {
         }
     }
 
-    public boolean logInUser(TextField username, TextField password) {
+    public User logInUser(TextField username, TextField password) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
@@ -62,7 +62,7 @@ public class UserService {
             query.setParameter("password", password.getText());
             User user = query.uniqueResult();
             session.getTransaction().commit();
-            return user != null;
+            return user;
         } catch (Exception e) {
             if (session.getTransaction().isActive()) {
                 session.getTransaction().rollback();
