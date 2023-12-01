@@ -14,22 +14,32 @@ public class Review {
     private int id;
 
     @Column(name = "RATING", nullable = false)
-    private double rating;
+    private int rating;
 
-    @Column(name = "TIME", nullable = false)
-    private Date time;
+    @Column(name = "TIMESTAMP", nullable = false)
+    private Date timestamp;
 
-    @Column(name = "COMMENTS", nullable = false)
+    @Column(name = "COMMENTS")
     private String comments;
+
+    @ManyToOne
+    @JoinColumn(name = "COURSE_ID", nullable = false) //UNSURE ABOUT THIS
+    private Course course;
+
+    @ManyToOne
+    @JoinColumn(name = "REVIEWER_ID", nullable = false) //UNSURE ABOUT THIS
+    private User reviewer;
 
     public Review() {
     }
 
-    public Review(int id, double rating, Date time, String comments) {
+    public Review(int id, int rating, Date timestamp, String comments, Course course, User reviewer) {
         this.id = id;
         this.rating = rating;
-        this.time = time;
+        this.timestamp = timestamp;
         this.comments = comments;
+        this.course = course;
+        this.reviewer = reviewer;
     }
 
     public int getId() {
@@ -40,20 +50,28 @@ public class Review {
         this.id = id;
     }
 
-    public double getRating() {
+    public void setTimestamp(Date timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
+    }
+
+    public int getRating() {
         return rating;
     }
 
-    public void setRating(double rating) {
+    public void setRating(int rating) {
         this.rating = rating;
     }
 
-    public Date getTime() {
-        return time;
-    }
-
-    public void setTime(Date time) {
-        this.time = time;
+    public Date getTimestamp() {
+        return timestamp;
     }
 
     public String getComments() {
@@ -64,13 +82,11 @@ public class Review {
         this.comments = comments;
     }
 
-    @Override
-    public String toString() {
-        return "Review{" +
-                "id=" + id +
-                ", rating=" + rating +
-                ", time=" + time +
-                ", comments='" + comments + '\'' +
-                '}';
+    public User getReviewer() {
+        return reviewer;
+    }
+
+    public void setReviewer(User reviewer) {
+        this.reviewer = reviewer;
     }
 }

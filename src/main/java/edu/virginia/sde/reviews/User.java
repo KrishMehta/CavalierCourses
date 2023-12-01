@@ -2,6 +2,8 @@ package edu.virginia.sde.reviews;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 /**
  * Class created by Krish
  */
@@ -20,6 +22,9 @@ public class User {
 
     @Column(name = "PASSWORD", nullable = false)
     private String password;
+
+    @OneToMany(mappedBy = "reviewer")
+    private List<Review> reviews;
 
     public User() {
     }
@@ -52,6 +57,14 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
     }
 
     @Override

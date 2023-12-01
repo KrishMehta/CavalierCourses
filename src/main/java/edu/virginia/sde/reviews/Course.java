@@ -2,6 +2,8 @@ package edu.virginia.sde.reviews;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "COURSES")
 public class Course {
@@ -22,6 +24,9 @@ public class Course {
 
     @Column(name = "RATING")
     private double rating;
+
+    @OneToMany(mappedBy = "course")
+    private List<Review> reviews;
 
     public Course() {
     }
@@ -72,6 +77,14 @@ public class Course {
 
     public void setRating(double rating) {
         this.rating = rating;
+    }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
     }
 
     @Override
