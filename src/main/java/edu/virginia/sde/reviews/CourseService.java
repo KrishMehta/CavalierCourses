@@ -1,9 +1,5 @@
 package edu.virginia.sde.reviews;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import javafx.collections.ObservableList;
-import org.hibernate.Session;
 import javafx.scene.control.Alert.AlertType;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
