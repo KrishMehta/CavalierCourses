@@ -29,6 +29,35 @@ public class ReviewService {
         return true;
     }
 
+    public boolean deleteReview(Course course, User reviewer) {
+        Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        session.beginTransaction();
+
+        try {
+            Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course AND " +
+                    "review.reviewer = :reviewer", Review.class);
+            query.setParameter("course", course);
+            query.setParameter("reviewer", reviewer);
+
+            Review review = query.getSingleResult();
+            if (review != null) {
+                session.remove(review);
+                session.getTransaction().commit();
+                return true;
+            } else {
+                session.getTransaction().rollback();
+                return false;
+            }
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+        }
+    }
+
     public List<Review> getReviewsForCourse(Course course) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course", Review.class);
@@ -75,5 +104,3 @@ public class ReviewService {
     }
 
 }
-
-
