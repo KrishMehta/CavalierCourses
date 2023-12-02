@@ -23,6 +23,9 @@ public class CourseReviewsController {
     private Text course;
 
     @FXML
+    private Text avgRating;
+
+    @FXML
     private TableView<Review> table;
 
     @FXML
@@ -74,6 +77,10 @@ public class CourseReviewsController {
         courseSelected = courseService.getCourse();
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
+
+
+        ReviewService reviewService = new ReviewService();
+        avgRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
 
         populateTable();
 
