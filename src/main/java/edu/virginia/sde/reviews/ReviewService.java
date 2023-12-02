@@ -40,7 +40,7 @@ public class ReviewService {
             query.setParameter("course", course);
             query.setParameter("reviewer", reviewer);
 
-            Review review = query.getSingleResult();
+            Review review = query.uniqueResult();
             if (review != null) {
                 session.remove(review);
                 session.getTransaction().commit();
@@ -86,7 +86,7 @@ public class ReviewService {
                     "review.reviewer = :reviewer", Review.class);
             query.setParameter("course", course);
             query.setParameter("reviewer", reviewer);
-            return query.getSingleResult();
+            return query.uniqueResult();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
