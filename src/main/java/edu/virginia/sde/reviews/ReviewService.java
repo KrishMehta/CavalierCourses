@@ -16,17 +16,24 @@ public class ReviewService {
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
-        Review review = new Review();
-        review.setRating(rating);
-        review.setComment(comment);
-        review.setTimestamp(timestamp);
-        review.setCourse(course);
-        review.setReviewer(reviewer);
+        try {
+            Review review = new Review();
+            review.setRating(rating);
+            review.setComment(comment);
+            review.setTimestamp(timestamp);
+            review.setCourse(course);
+            review.setReviewer(reviewer);
 
-        session.persist(review);
-        session.getTransaction().commit();
-
-        return true;
+            session.persist(review);
+            session.getTransaction().commit();
+            return true;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            e.printStackTrace();
+            return false;
+        } finally {
+            session.close();
+        }
     }
 
     public boolean deleteReview(Course course, User reviewer) {
