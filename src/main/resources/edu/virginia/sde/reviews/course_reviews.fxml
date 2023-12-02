@@ -105,7 +105,7 @@
             <Font size="14.0" />
          </font>
       </Text>
-      <Button fx:id="saveButton" layoutX="520.0" layoutY="309.0" mnemonicParsing="false" text="Save" />
+      <Button fx:id="saveButton" layoutX="520.0" layoutY="309.0" mnemonicParsing="false" onAction="#handleSaveButton" text="Save" />
       <Button fx:id="deleteButton" layoutX="517.0" layoutY="352.0" mnemonicParsing="false" text="Delete" />
       <Button fx:id="backButton" layoutX="518.0" layoutY="25.0" mnemonicParsing="false" onAction="#handleBackButton" text="Back">
          <font>

@@ -8,12 +8,14 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Text;
 
 import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 public class CourseReviewsController {
 
@@ -70,8 +72,13 @@ public class CourseReviewsController {
 
     private Course courseSelected;
 
+    private User reviewer;
+
     @FXML
     private void initialize() {
+        UserService userService = new UserService();
+        reviewer = userService.getUser();
+
         CourseService courseService = new CourseService();
         courseSelected = courseService.getCourse();
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
@@ -86,6 +93,35 @@ public class CourseReviewsController {
                     .filter(otherButton -> otherButton != button)
                     .forEach(otherButton -> otherButton.setSelected(false));
         }));
+    }
+
+    @FXML
+    private void handleSaveButton() {
+        Map<RadioButton, Double> buttonRating = Map.of(
+                rating1, 1.0,
+                rating2, 2.0,
+                rating3, 3.0,
+                rating4, 4.0,
+                rating5, 5.0
+        );
+
+        double rating = buttonRating.entrySet().stream()
+                .filter(entry -> entry.getKey().isSelected())
+                .map(Map.Entry::getValue)
+                .findFirst()
+                .orElseThrow(() -> {
+                    Alert alert = new Alert(AlertType.ERROR, "No Rating Selected",
+                            "Please rate the course!");
+                    alert.display();
+                    return new IllegalStateException("No Rating Selected");
+                });
+
+        String commentText = comment.getText();
+
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+        ReviewService reviewService = new ReviewService();
+        reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
     }
 
     @FXML
