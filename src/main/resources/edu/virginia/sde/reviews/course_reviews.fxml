@@ -101,7 +101,7 @@
             <Font size="14.0" />
          </font>
       </Button>
-      <Text fx:id="avgRating" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Average Rating" textAlignment="CENTER" wrappingWidth="119.9091796875">
+      <Text fx:id="averageRating" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Average Rating" textAlignment="CENTER" wrappingWidth="119.9091796875">
          <font>
             <Font size="24.0" />
          </font></Text>

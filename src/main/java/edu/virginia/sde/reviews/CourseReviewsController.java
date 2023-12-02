@@ -4,9 +4,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -23,7 +20,7 @@ public class CourseReviewsController {
     private Text course;
 
     @FXML
-    private Text avgRating;
+    private Text averageRating;
 
     @FXML
     private TableView<Review> table;
@@ -36,15 +33,6 @@ public class CourseReviewsController {
 
     @FXML
     private TableColumn<Review, Timestamp> timestampColumn;
-
-    @FXML
-    private BarChart<Double, Double> barChart;
-
-    @FXML
-    private CategoryAxis ratingAxis;
-
-    @FXML
-    private NumberAxis percentageAxis;
 
     @FXML
     private RadioButton rating1;
@@ -78,9 +66,8 @@ public class CourseReviewsController {
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
 
-
         ReviewService reviewService = new ReviewService();
-        avgRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
 
         populateTable();
 
@@ -120,6 +107,7 @@ public class CourseReviewsController {
 
         ReviewService reviewService = new ReviewService();
         reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
+        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
 
         populateTable();
     }
@@ -128,6 +116,7 @@ public class CourseReviewsController {
     private void handleDeleteButton() {
         ReviewService reviewService = new ReviewService();
         reviewService.deleteReview(courseSelected, reviewer);
+        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
 
         populateTable();
     }
