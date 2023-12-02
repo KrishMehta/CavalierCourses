@@ -12,6 +12,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Text;
 
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.List;
 
 public class CourseReviewsController {
@@ -77,6 +78,12 @@ public class CourseReviewsController {
         course.setText(courseTitle);
 
         populateTable();
+
+        // IntelliJ's optimization: Collapse loop with stream 'forEach()'
+        List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
+        buttons.stream().filter(RadioButton::isSelected)
+                .forEach(button -> buttons.stream().filter(otherButton -> button != otherButton)
+                        .forEach(otherButton -> otherButton.setSelected(false)));
     }
 
     @FXML
