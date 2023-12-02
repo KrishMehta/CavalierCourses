@@ -17,6 +17,10 @@ public class ReviewService {
         session.beginTransaction();
 
         try {
+            if (doesReviewAlreadyExist(course, reviewer)) {
+                deleteReview(course, reviewer);
+            }
+
             Review review = new Review();
             review.setRating(rating);
             review.setComment(comment);
