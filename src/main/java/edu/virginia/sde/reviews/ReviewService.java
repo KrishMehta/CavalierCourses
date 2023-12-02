@@ -51,6 +51,19 @@ public class ReviewService {
         }
     }
 
+    public Review getReview(Course course, User reviewer) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course AND " +
+                    "review.reviewer = :reviewer", Review.class);
+            query.setParameter("course", course);
+            query.setParameter("reviewer", reviewer);
+            return query.getSingleResult();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public List<Review> getAllReviews() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             String hql = "FROM Review";
