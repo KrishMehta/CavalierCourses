@@ -129,6 +129,12 @@ public class CourseReviewsController {
         SceneUtil.switchScene(event, "course_search.fxml");
     }
 
+    @FXML
+    private void handleDeleteButton() {
+        ReviewService reviewService = new ReviewService();
+        reviewService.deleteReview(courseSelected, reviewer);
+    }
+
     private void populateTable() {
         ReviewService reviewService = new ReviewService();
         List<Review> reviews = reviewService.getReviewsForCourse(courseSelected);
