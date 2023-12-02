@@ -122,6 +122,8 @@ public class CourseReviewsController {
 
         ReviewService reviewService = new ReviewService();
         reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
+
+        populateTable();
     }
 
     @FXML
