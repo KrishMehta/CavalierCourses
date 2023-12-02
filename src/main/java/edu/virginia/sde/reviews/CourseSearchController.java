@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -14,6 +15,7 @@ import javafx.stage.Stage;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalDouble;
 
 public class CourseSearchController {
 
@@ -30,7 +32,7 @@ public class CourseSearchController {
     private TableColumn<Course, String> titleColumn;
 
     @FXML
-    private TableColumn<Course, Double> ratingColumn;
+    private TableColumn<Course, String> ratingColumn;
 
     @FXML
     private TextField subject;
@@ -57,7 +59,7 @@ public class CourseSearchController {
             if (newSelection != null) {
                 courseID = newSelection.getId();
                 Stage stage = (Stage) table.getScene().getWindow();
-                SceneUtil.switchScene(stage,"course_reviews.fxml");
+                SceneUtil.switchScene(stage, "course_reviews.fxml");
             }
         });
     }
@@ -155,6 +157,17 @@ public class CourseSearchController {
         subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
         numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        ReviewService reviewService = new ReviewService();
+
+        ratingColumn.setCellValueFactory(cellData -> {
+            Course course = cellData.getValue();
+            OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
+            return optionalAverageRating.isPresent()
+                    ? new ReadOnlyObjectWrapper<>(String.format("%.2f", optionalAverageRating.getAsDouble()))
+                    : new ReadOnlyObjectWrapper<>();
+        });
+
         table.setItems(observableList);
     }
 
