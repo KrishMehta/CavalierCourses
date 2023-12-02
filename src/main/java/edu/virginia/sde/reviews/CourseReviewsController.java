@@ -133,6 +133,15 @@ public class CourseReviewsController {
 
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
         commentColumn.setCellValueFactory(new PropertyValueFactory<>("comment"));
+        commentColumn.setCellFactory(column -> {
+            var cell = new TableCell<Review, String>();
+            Text text = new Text();
+            cell.setGraphic(text);
+            cell.setPrefHeight(Control.USE_COMPUTED_SIZE);
+            text.wrappingWidthProperty().bind(commentColumn.widthProperty());
+            text.textProperty().bind(cell.itemProperty());
+            return cell;
+        });
         timestampColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
         table.setItems(observableList);
     }
