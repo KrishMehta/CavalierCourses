@@ -133,7 +133,7 @@ public class ReviewService {
         List<Review> reviews = getReviewsForCourse(course);
         OptionalDouble averageRating = reviews.stream().mapToDouble(Review::getRating).average();
         if (averageRating.isPresent()) {
-            return String.valueOf(averageRating);
+            return String.valueOf(averageRating.getAsDouble());
         } else {
             return null;
         }
