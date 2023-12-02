@@ -13,6 +13,7 @@ import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
 
 public class CourseReviewsController {
 
@@ -67,7 +68,10 @@ public class CourseReviewsController {
         course.setText(courseTitle);
 
         ReviewService reviewService = new ReviewService();
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
 
         populateTable();
 
@@ -107,7 +111,11 @@ public class CourseReviewsController {
 
         ReviewService reviewService = new ReviewService();
         reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
 
         populateTable();
     }
@@ -116,7 +124,11 @@ public class CourseReviewsController {
     private void handleDeleteButton() {
         ReviewService reviewService = new ReviewService();
         reviewService.deleteReview(courseSelected, reviewer);
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
 
         populateTable();
     }

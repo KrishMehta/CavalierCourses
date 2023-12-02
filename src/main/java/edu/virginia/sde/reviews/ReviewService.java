@@ -129,14 +129,9 @@ public class ReviewService {
         }
     }
 
-    public String getAverageRatingForCourse(Course course) {
+    public OptionalDouble getAverageRatingForCourse(Course course) {
         List<Review> reviews = getReviewsForCourse(course);
-        OptionalDouble averageRating = reviews.stream().mapToDouble(Review::getRating).average();
-        if (averageRating.isPresent()) {
-            return String.format("%.2f", averageRating.getAsDouble());
-        } else {
-            return null;
-        }
+        return reviews.stream().mapToDouble(Review::getRating).average();
     }
 
 }
