@@ -81,9 +81,11 @@ public class CourseReviewsController {
 
         // IntelliJ's optimization: Collapse loop with stream 'forEach()'
         List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
-        buttons.stream().filter(RadioButton::isSelected)
-                .forEach(button -> buttons.stream().filter(otherButton -> button != otherButton)
-                        .forEach(otherButton -> otherButton.setSelected(false)));
+        buttons.forEach(button -> button.setOnAction(event -> {
+            buttons.stream()
+                    .filter(otherButton -> otherButton != button)
+                    .forEach(otherButton -> otherButton.setSelected(false));
+        }));
     }
 
     @FXML
