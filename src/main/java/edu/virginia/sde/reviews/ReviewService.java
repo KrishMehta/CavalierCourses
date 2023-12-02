@@ -29,6 +29,11 @@ public class ReviewService {
             review.setCourse(course);
             review.setReviewer(reviewer);
 
+            OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+            if (optionalAverageRating.isPresent()) {
+                course.setRating(optionalAverageRating.getAsDouble());
+            }
+
             session.persist(review);
             session.getTransaction().commit();
             return true;
@@ -54,6 +59,11 @@ public class ReviewService {
 
             Review review = query.uniqueResult();
             if (review != null) {
+                OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+                if (optionalAverageRating.isPresent()) {
+                    course.setRating(optionalAverageRating.getAsDouble());
+                }
+
                 session.remove(review);
                 session.getTransaction().commit();
                 return true;
