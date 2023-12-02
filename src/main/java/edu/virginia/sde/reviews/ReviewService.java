@@ -110,4 +110,18 @@ public class ReviewService {
         }
     }
 
+    private boolean doesReviewAlreadyExist(Course course, User reviewer) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<Long> query = session.createQuery("SELECT COUNT(review) FROM Review review WHERE " +
+                    "review.course = :course AND review.reviewer = :reviewer", Long.class);
+            query.setParameter("course", course);
+            query.setParameter("reviewer", reviewer);
+            long count = query.getSingleResult();
+            return count > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }
