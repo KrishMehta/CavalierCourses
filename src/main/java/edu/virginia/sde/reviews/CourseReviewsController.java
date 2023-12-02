@@ -61,15 +61,6 @@ public class CourseReviewsController {
     @FXML
     private TextField comment;
 
-    @FXML
-    private Button saveButton;
-
-    @FXML
-    private Button deleteButton;
-
-    @FXML
-    private Button backButton;
-
     private Course courseSelected;
 
     private User reviewer;
@@ -127,14 +118,16 @@ public class CourseReviewsController {
     }
 
     @FXML
-    private void handleBackButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "course_search.fxml");
-    }
-
-    @FXML
     private void handleDeleteButton() {
         ReviewService reviewService = new ReviewService();
         reviewService.deleteReview(courseSelected, reviewer);
+
+        populateTable();
+    }
+
+    @FXML
+    private void handleBackButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "course_search.fxml");
     }
 
     private void populateTable() {
