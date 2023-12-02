@@ -67,10 +67,12 @@ public class CourseReviewsController {
     @FXML
     private Button backButton;
 
+    private Course courseSelected;
+
     @FXML
     private void initialize() {
         CourseService courseService = new CourseService();
-        Course courseSelected = courseService.getCourse();
+        courseSelected = courseService.getCourse();
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
 
@@ -84,8 +86,8 @@ public class CourseReviewsController {
 
     private void populateTable() {
         ReviewService reviewService = new ReviewService();
-        List<Review> allReviews = reviewService.getAllReviews();
-        ObservableList<Review> observableList = FXCollections.observableArrayList(allReviews);
+        List<Review> reviews = reviewService.getReviewsForCourse(courseSelected);
+        ObservableList<Review> observableList = FXCollections.observableArrayList(reviews);
 
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
         commentColumn.setCellValueFactory(new PropertyValueFactory<>("comment"));
