@@ -15,7 +15,6 @@ import javafx.stage.Stage;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 public class CourseSearchController {
 

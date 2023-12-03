@@ -65,10 +65,8 @@ public class CourseService {
 
     public List<Course> getAllCourses() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            String hql = "FROM Course";
-            return session.createQuery(hql, Course.class).getResultList();
+            return session.createQuery("FROM Course", Course.class).getResultList();
         } catch (Exception e) {
-            e.printStackTrace();
             return Collections.emptyList();
         }
     }

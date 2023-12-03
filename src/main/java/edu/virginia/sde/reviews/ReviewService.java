@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 
 public class ReviewService {
 
-    public boolean saveReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
+    public void saveReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
@@ -39,17 +39,14 @@ public class ReviewService {
                 session.merge(course);
                 session.getTransaction().commit();
             }
-            return true;
         } catch (Exception e) {
             session.getTransaction().rollback();
-            e.printStackTrace();
-            return false;
         } finally {
             session.close();
         }
     }
 
-    public boolean deleteReview(Course course, User reviewer) {
+    public void deleteReview(Course course, User reviewer) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
@@ -75,15 +72,11 @@ public class ReviewService {
                 }
                 session.merge(course);
                 session.getTransaction().commit();
-                return true;
             } else {
                 session.getTransaction().rollback();
-                return false;
             }
         } catch (Exception e) {
             session.getTransaction().rollback();
-            e.printStackTrace();
-            return false;
         } finally {
             session.close();
         }
@@ -95,7 +88,6 @@ public class ReviewService {
             query.setParameter("course", course);
             return query.getResultList();
         } catch (Exception e) {
-            e.printStackTrace();
             return Collections.emptyList();
         }
     }
@@ -106,7 +98,6 @@ public class ReviewService {
             query.setParameter("reviewer", reviewer);
             return query.getResultList();
         } catch (Exception e) {
-            e.printStackTrace();
             return Collections.emptyList();
         }
     }
@@ -119,17 +110,14 @@ public class ReviewService {
             query.setParameter("reviewer", reviewer);
             return query.uniqueResult();
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }
 
     public List<Review> getAllReviews() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            String hql = "FROM Review";
-            return session.createQuery(hql, Review.class).getResultList();
+            return session.createQuery("FROM Review", Review.class).getResultList();
         } catch (Exception e) {
-            e.printStackTrace();
             return Collections.emptyList();
         }
     }
@@ -143,7 +131,6 @@ public class ReviewService {
             long count = query.getSingleResult();
             return count > 0;
         } catch (Exception e) {
-            e.printStackTrace();
             return false;
         }
     }
