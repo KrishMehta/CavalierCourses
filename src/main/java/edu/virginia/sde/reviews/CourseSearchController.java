@@ -160,7 +160,6 @@ public class CourseSearchController {
 
     @FXML
     private void handleMyReviewsButton(ActionEvent event) {
-        // TODO: Create my_reviews.fxml
         SceneUtil.switchScene(event, "my_reviews.fxml");
     }
 
