@@ -31,8 +31,7 @@ public class Course {
     public Course() {
     }
 
-    public Course(int id, String subject, String number, String name, Double rating) {
-        this.id = id;
+    public Course(String subject, String number, String name, Double rating) {
         this.subject = subject;
         this.number = number;
         this.name = name;
@@ -92,9 +91,10 @@ public class Course {
         return "Course{" +
                 "id=" + id +
                 ", subject='" + subject + '\'' +
-                ", number=" + number +
+                ", number='" + number + '\'' +
                 ", name='" + name + '\'' +
                 ", rating=" + rating +
+                ", reviews=" + reviews +
                 '}';
     }
 
