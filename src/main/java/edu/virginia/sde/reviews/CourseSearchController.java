@@ -1,6 +1,6 @@
 package edu.virginia.sde.reviews;
 
-import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -168,8 +168,8 @@ public class CourseSearchController {
             Course course = cellData.getValue();
             OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
             return optionalAverageRating.isPresent()
-                    ? new ReadOnlyObjectWrapper<>(String.format("%.2f", optionalAverageRating.getAsDouble()))
-                    : new ReadOnlyObjectWrapper<>();
+                    ? new ReadOnlyStringWrapper(String.format("%.2f", optionalAverageRating.getAsDouble()))
+                    : new ReadOnlyStringWrapper();
         });
 
         table.setItems(observableList);
