@@ -14,16 +14,16 @@ import java.util.List;
 public class MyReviewsController {
 
     @FXML
-    private TableView<Course> table;
+    private TableView<Review> table;
 
     @FXML
-    private TableColumn<Course, String> subjectColumn;
+    private TableColumn<Review, String> subjectColumn;
 
     @FXML
-    private TableColumn<Course, String> numberColumn;
+    private TableColumn<Review, String> numberColumn;
 
     @FXML
-    private TableColumn<Course, String> ratingColumn;
+    private TableColumn<Review, String> ratingColumn;
 
     @FXML
     private void initialize() {
@@ -40,9 +40,9 @@ public class MyReviewsController {
     }
 
     public void populateTable() {
-        CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
+        ReviewService reviewService = new ReviewService();
+        List<Review> allCourses = reviewService.getAllReviews();
+        ObservableList<Review> observableList = FXCollections.observableArrayList(allCourses);
 
         subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
         numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
