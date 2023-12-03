@@ -64,6 +64,7 @@ public class CourseReviewsController {
 
         CourseService courseService = new CourseService();
         courseSelected = courseService.getCourse();
+
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
 
@@ -75,7 +76,7 @@ public class CourseReviewsController {
 
         if (reviewService.doesReviewAlreadyExist(courseSelected, reviewer)) {
             Review review = reviewService.getReview(courseSelected, reviewer);
-            double rating = review.getRating();
+            double ratingValue = review.getRating();
             String commentText = review.getComment();
 
             Map<Double, RadioButton> ratingButton = Map.of(
@@ -86,7 +87,7 @@ public class CourseReviewsController {
                     5.0, rating5
             );
 
-            RadioButton selectedButton = ratingButton.get(rating);
+            RadioButton selectedButton = ratingButton.get(ratingValue);
             selectedButton.setSelected(true);
             comment.setText(commentText);
         }
@@ -95,11 +96,9 @@ public class CourseReviewsController {
 
         // IntelliJ's optimization: Collapse loop with stream 'forEach()'
         List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
-        buttons.forEach(button -> button.setOnAction(event -> {
-            buttons.stream()
-                    .filter(otherButton -> otherButton != button)
-                    .forEach(otherButton -> otherButton.setSelected(false));
-        }));
+        buttons.forEach(button -> button.setOnAction(event -> buttons.stream()
+                .filter(otherButton -> otherButton != button)
+                .forEach(otherButton -> otherButton.setSelected(false))));
     }
 
     @FXML
