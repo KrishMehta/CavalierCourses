@@ -11,9 +11,9 @@
     <children>
         <TableView fx:id="table" layoutY="73.0" prefHeight="328.0" prefWidth="600.0">
             <columns>
-                <TableColumn fx:id="subjectColumn" editable="false" prefWidth="98.0" text="Subject" />
-                <TableColumn fx:id="numberColumn" editable="false" prefWidth="112.0" text="Number" />
-                <TableColumn fx:id="ratingColumn" editable="false" minWidth="0.0" prefWidth="173.0" text="Rating" />
+                <TableColumn fx:id="subjectColumn" editable="false" prefWidth="200.0" text="Subject" />
+                <TableColumn fx:id="numberColumn" editable="false" prefWidth="200.0" text="Number" />
+                <TableColumn fx:id="ratingColumn" editable="false" minWidth="0.0" prefWidth="200.0" text="Rating" />
             </columns>
         </TableView>
         <Text fill="#e57200" layoutX="240.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="My Reviews" textAlignment="CENTER">
