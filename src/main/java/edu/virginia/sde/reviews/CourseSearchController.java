@@ -162,13 +162,11 @@ public class CourseSearchController {
         numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        ReviewService reviewService = new ReviewService();
-
         ratingColumn.setCellValueFactory(cellData -> {
             Course course = cellData.getValue();
-            OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
-            return optionalAverageRating.isPresent()
-                    ? new ReadOnlyStringWrapper(String.format("%.2f", optionalAverageRating.getAsDouble()))
+            Double rating = course.getRating();
+            return rating != null
+                    ? new ReadOnlyStringWrapper(String.format("%.2f", rating))
                     : new ReadOnlyStringWrapper();
         });
 
