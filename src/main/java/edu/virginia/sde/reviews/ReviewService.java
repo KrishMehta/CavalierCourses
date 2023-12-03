@@ -61,13 +61,19 @@ public class ReviewService {
             query.setParameter("reviewer", reviewer);
 
             Review review = query.uniqueResult();
+
+            session.remove(review);
+            session.getTransaction().commit();
+
             if (review != null) {
                 OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+                session.beginTransaction();
                 if (optionalAverageRating.isPresent()) {
                     course.setRating(optionalAverageRating.getAsDouble());
+                } else {
+                    course.setRating(0);
                 }
-
-                session.remove(review);
+                session.merge(course);
                 session.getTransaction().commit();
                 return true;
             } else {
