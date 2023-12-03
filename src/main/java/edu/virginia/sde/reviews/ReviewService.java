@@ -29,13 +29,16 @@ public class ReviewService {
             review.setCourse(course);
             review.setReviewer(reviewer);
 
-            OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
-            if (optionalAverageRating.isPresent()) {
-                course.setRating(optionalAverageRating.getAsDouble());
-            }
-
             session.persist(review);
             session.getTransaction().commit();
+
+            OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+            if (optionalAverageRating.isPresent()) {
+                session.beginTransaction();
+                course.setRating(optionalAverageRating.getAsDouble());
+                session.merge(course);
+                session.getTransaction().commit();
+            }
             return true;
         } catch (Exception e) {
             session.getTransaction().rollback();
