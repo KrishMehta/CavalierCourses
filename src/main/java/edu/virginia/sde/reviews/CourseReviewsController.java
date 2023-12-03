@@ -73,6 +73,24 @@ public class CourseReviewsController {
             averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
         }
 
+        if (reviewService.doesReviewAlreadyExist(courseSelected, reviewer)) {
+            Review review = reviewService.getReview(courseSelected, reviewer);
+            double rating = review.getRating();
+            String commentText = review.getComment();
+
+            Map<Double, RadioButton> ratingButton = Map.of(
+                    1.0, rating1,
+                    2.0, rating2,
+                    3.0, rating3,
+                    4.0, rating4,
+                    5.0, rating5
+            );
+
+            RadioButton selectedButton = ratingButton.get(rating);
+            selectedButton.setSelected(true);
+            comment.setText(commentText);
+        }
+
         populateTable();
 
         // IntelliJ's optimization: Collapse loop with stream 'forEach()'
