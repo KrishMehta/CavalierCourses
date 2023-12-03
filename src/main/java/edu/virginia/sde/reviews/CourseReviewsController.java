@@ -142,9 +142,16 @@ public class CourseReviewsController {
         ReviewService reviewService = new ReviewService();
         reviewService.deleteReview(courseSelected, reviewer);
 
+        List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
+        buttons.forEach(button -> button.setSelected(false));
+
+        comment.setText(null);
+
         OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
         if (optionalAverageRating.isPresent()) {
             averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        } else {
+            averageRating.setText(null);
         }
 
         populateTable();
