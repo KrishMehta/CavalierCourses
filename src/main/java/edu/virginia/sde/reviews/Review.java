@@ -23,18 +23,17 @@ public class Review {
     private Timestamp timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "COURSE_ID", nullable = false) //UNSURE ABOUT THIS
+    @JoinColumn(name = "COURSE_ID", nullable = false)
     private Course course;
 
     @ManyToOne
-    @JoinColumn(name = "REVIEWER_ID", nullable = false) //UNSURE ABOUT THIS
+    @JoinColumn(name = "REVIEWER_ID", nullable = false)
     private User reviewer;
 
     public Review() {
     }
 
-    public Review(int id, double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
-        this.id = id;
+    public Review(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
         this.rating = rating;
         this.comment = comment;
         this.timestamp = timestamp;
