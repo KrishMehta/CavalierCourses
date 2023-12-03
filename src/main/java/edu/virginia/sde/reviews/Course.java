@@ -23,7 +23,7 @@ public class Course {
     private String name;
 
     @Column(name = "RATING")
-    private double rating;
+    private Double rating;
 
     @OneToMany(mappedBy = "course")
     private List<Review> reviews;
@@ -31,7 +31,7 @@ public class Course {
     public Course() {
     }
 
-    public Course(int id, String subject, String number, String name, double rating) {
+    public Course(int id, String subject, String number, String name, Double rating) {
         this.id = id;
         this.subject = subject;
         this.number = number;
@@ -71,11 +71,11 @@ public class Course {
         this.name = name;
     }
 
-    public double getRating() {
+    public Double getRating() {
         return rating;
     }
 
-    public void setRating(double rating) {
+    public void setRating(Double rating) {
         this.rating = rating;
     }
 
