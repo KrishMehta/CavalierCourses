@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -25,8 +26,13 @@ public class MyReviewsController {
     @FXML
     private TableColumn<Review, String> ratingColumn;
 
+    private User reviewer;
+
     @FXML
     private void initialize() {
+        UserService userService = new UserService();
+        reviewer = userService.getUser();
+
         populateTable();
 
         // AI Agent: ChatGPT
@@ -34,21 +40,25 @@ public class MyReviewsController {
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 Stage stage = (Stage) table.getScene().getWindow();
-                SceneUtil.switchScene(stage,"course_reviews.fxml");
+                SceneUtil.switchScene(stage, "course_reviews.fxml");
             }
         });
     }
 
     public void populateTable() {
         ReviewService reviewService = new ReviewService();
-        List<Review> allCourses = reviewService.getAllReviews();
-        ObservableList<Review> observableList = FXCollections.observableArrayList(allCourses);
+        List<Review> reviews = reviewService.getReviewsForReviewer(reviewer);
+        ObservableList<Review> reviewsObservableList = FXCollections.observableArrayList(reviews);
 
-        subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
-        numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+        subjectColumn.setCellValueFactory(cellData ->
+                new ReadOnlyStringWrapper(cellData.getValue().getCourse().getSubject()));
+        numberColumn.setCellValueFactory(cellData ->
+                new ReadOnlyStringWrapper(cellData.getValue().getCourse().getNumber()));
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
-        table.setItems(observableList);
+
+        table.setItems(reviewsObservableList);
     }
+
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "course_search.fxml");
