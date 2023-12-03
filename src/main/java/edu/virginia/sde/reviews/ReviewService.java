@@ -29,6 +29,11 @@ public class ReviewService {
             review.setCourse(course);
             review.setReviewer(reviewer);
 
+            OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+            if (optionalAverageRating.isPresent()) {
+                course.setRating(optionalAverageRating.getAsDouble());
+            }
+
             session.persist(review);
             session.getTransaction().commit();
             return true;
@@ -54,6 +59,11 @@ public class ReviewService {
 
             Review review = query.uniqueResult();
             if (review != null) {
+                OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
+                if (optionalAverageRating.isPresent()) {
+                    course.setRating(optionalAverageRating.getAsDouble());
+                }
+
                 session.remove(review);
                 session.getTransaction().commit();
                 return true;
@@ -115,7 +125,7 @@ public class ReviewService {
         }
     }
 
-    private boolean doesReviewAlreadyExist(Course course, User reviewer) {
+    public boolean doesReviewAlreadyExist(Course course, User reviewer) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Long> query = session.createQuery("SELECT COUNT(review) FROM Review review WHERE " +
                     "review.course = :course AND review.reviewer = :reviewer", Long.class);
@@ -129,14 +139,9 @@ public class ReviewService {
         }
     }
 
-    public String getAverageRatingForCourse(Course course) {
+    public OptionalDouble getAverageRatingForCourse(Course course) {
         List<Review> reviews = getReviewsForCourse(course);
-        OptionalDouble averageRating = reviews.stream().mapToDouble(Review::getRating).average();
-        if (averageRating.isPresent()) {
-            return String.format("%.2f", averageRating.getAsDouble());
-        } else {
-            return null;
-        }
+        return reviews.stream().mapToDouble(Review::getRating).average();
     }
 
 }

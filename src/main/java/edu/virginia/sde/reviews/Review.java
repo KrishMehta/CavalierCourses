@@ -90,4 +90,16 @@ public class Review {
         this.reviewer = reviewer;
     }
 
+    @Override
+    public String toString() {
+        return "Review{" +
+                "id=" + id +
+                ", rating=" + rating +
+                ", comment='" + comment + '\'' +
+                ", timestamp=" + timestamp +
+                ", course=" + course +
+                ", reviewer=" + reviewer +
+                '}';
+    }
+
 }

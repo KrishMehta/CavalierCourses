@@ -13,6 +13,7 @@ import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
 
 public class CourseReviewsController {
 
@@ -63,21 +64,41 @@ public class CourseReviewsController {
 
         CourseService courseService = new CourseService();
         courseSelected = courseService.getCourse();
+
         String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
         course.setText(courseTitle);
 
         ReviewService reviewService = new ReviewService();
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
+
+        if (reviewService.doesReviewAlreadyExist(courseSelected, reviewer)) {
+            Review review = reviewService.getReview(courseSelected, reviewer);
+            double ratingValue = review.getRating();
+            String commentText = review.getComment();
+
+            Map<Double, RadioButton> ratingButton = Map.of(
+                    1.0, rating1,
+                    2.0, rating2,
+                    3.0, rating3,
+                    4.0, rating4,
+                    5.0, rating5
+            );
+
+            RadioButton selectedButton = ratingButton.get(ratingValue);
+            selectedButton.setSelected(true);
+            comment.setText(commentText);
+        }
 
         populateTable();
 
         // IntelliJ's optimization: Collapse loop with stream 'forEach()'
         List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
-        buttons.forEach(button -> button.setOnAction(event -> {
-            buttons.stream()
-                    .filter(otherButton -> otherButton != button)
-                    .forEach(otherButton -> otherButton.setSelected(false));
-        }));
+        buttons.forEach(button -> button.setOnAction(event -> buttons.stream()
+                .filter(otherButton -> otherButton != button)
+                .forEach(otherButton -> otherButton.setSelected(false))));
     }
 
     @FXML
@@ -107,7 +128,11 @@ public class CourseReviewsController {
 
         ReviewService reviewService = new ReviewService();
         reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
 
         populateTable();
     }
@@ -116,7 +141,11 @@ public class CourseReviewsController {
     private void handleDeleteButton() {
         ReviewService reviewService = new ReviewService();
         reviewService.deleteReview(courseSelected, reviewer);
-        averageRating.setText(reviewService.getAverageRatingForCourse(courseSelected));
+
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        if (optionalAverageRating.isPresent()) {
+            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
 
         populateTable();
     }
