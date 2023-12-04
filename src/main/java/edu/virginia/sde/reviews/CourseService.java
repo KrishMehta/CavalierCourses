@@ -11,17 +11,16 @@ import java.util.logging.Logger;
 
 public class CourseService {
 
-    private static Session session;
-
     public boolean addCourse(String subject, String number, String name) {
         if (doesCourseAlreadyExist(subject, number, name)) {
             Alert alert = new Alert(AlertType.ERROR, "Course already exists",
                     "The course " + subject + " " + number + ": " + name + " already exists.");
             alert.display();
             return false;
-        } else {
-            Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-            session = HibernateUtil.getSessionFactory().openSession();
+        }
+
+        Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             session.beginTransaction();
 
             Course course = new Course();
@@ -33,6 +32,8 @@ public class CourseService {
             session.getTransaction().commit();
 
             return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 
