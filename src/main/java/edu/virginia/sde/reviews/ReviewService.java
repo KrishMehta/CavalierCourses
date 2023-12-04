@@ -65,11 +65,7 @@ public class ReviewService {
             if (review != null) {
                 OptionalDouble optionalAverageRating = getAverageRatingForCourse(course);
                 session.beginTransaction();
-                if (optionalAverageRating.isPresent()) {
-                    course.setRating(optionalAverageRating.getAsDouble());
-                } else {
-                    course.setRating(null);
-                }
+                course.setRating(optionalAverageRating.isPresent() ? optionalAverageRating.getAsDouble() : null);
                 session.merge(course);
                 session.getTransaction().commit();
             } else {
