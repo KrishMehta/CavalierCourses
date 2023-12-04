@@ -51,10 +51,9 @@ public class CourseService {
     public Course getCourse(Course course) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Course> query = session.createQuery("FROM Course course WHERE " +
-                    "course.subject = :subject AND course.number = :number AND course.rating =:rating AND course.name = :name", Course.class);
+                    "course.subject = :subject AND course.number = :number AND course.name = :name", Course.class);
             query.setParameter("subject", course.getSubject());
             query.setParameter("number", course.getNumber());
-            query.setParameter("rating", course.getRating());
             query.setParameter("name", course.getName());
             return query.uniqueResult();
         } catch (Exception e) {
