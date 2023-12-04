@@ -8,42 +8,48 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseSearchController">
-    <children>
-        <TableView fx:id="table" layoutY="112.0" prefHeight="289.0" prefWidth="600.0">
-            <columns>
-                <TableColumn fx:id="subjectColumn" editable="false" prefWidth="112.0" text="Subject" />
-                <TableColumn fx:id="numberColumn" editable="false" prefWidth="113.0" text="Number" />
-                <TableColumn fx:id="titleColumn" editable="false" prefWidth="271.0" text="Title" />
-                <TableColumn fx:id="ratingColumn" editable="false" prefWidth="117.0" text="Rating" />
-            </columns>
-        </TableView>
-        <TextField fx:id="subject" alignment="CENTER" layoutX="25.0" layoutY="70.0" promptText="Course Subject" />
-        <TextField fx:id="number" alignment="CENTER" layoutX="185.0" layoutY="70.0" promptText="Course Number" />
-        <TextField fx:id="title" alignment="CENTER" layoutX="345.0" layoutY="70.0" promptText="Course Title" />
-        <Text fill="#e57200" layoutX="226.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Search" textAlignment="CENTER">
-            <font>
-                <Font size="24.0" />
-            </font>
-        </Text>
-        <Button fx:id="searchButton" layoutX="518.0" layoutY="68.0" mnemonicParsing="false" onAction="#handleSearchButton" text="Search" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font></Button>
-      <Button fx:id="addCourseButton" layoutX="487.0" layoutY="25.0" mnemonicParsing="false" onAction="#handleAddCourseButton" text="Add Course" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
-      <Button fx:id="myReviewsButton" layoutX="67.0" mnemonicParsing="false" onAction="#handleMyReviewsButton" text="My Reviews" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
-      <Button fx:id="logOutButton" mnemonicParsing="false" onAction="#handleLogOutButton" text="Log Out" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
-    </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+            prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/17.0.9"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseSearchController">
+    <TableView fx:id="table" layoutY="112.0" prefHeight="289.0" prefWidth="600.0">
+        <columns>
+            <TableColumn fx:id="subjectColumn" editable="false" prefWidth="112.0" text="Subject"/>
+            <TableColumn fx:id="numberColumn" editable="false" prefWidth="113.0" text="Number"/>
+            <TableColumn fx:id="titleColumn" editable="false" prefWidth="271.0" text="Title"/>
+            <TableColumn fx:id="ratingColumn" editable="false" prefWidth="117.0" text="Rating"/>
+        </columns>
+    </TableView>
+    <TextField fx:id="subject" alignment="CENTER" layoutX="25.0" layoutY="70.0" promptText="Course Subject"/>
+    <TextField fx:id="number" alignment="CENTER" layoutX="185.0" layoutY="70.0" promptText="Course Number"/>
+    <TextField fx:id="title" alignment="CENTER" layoutX="345.0" layoutY="70.0" promptText="Course Title"/>
+    <Text fill="#e57200" layoutX="226.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Search"
+          textAlignment="CENTER">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Text>
+    <Button layoutX="518.0" layoutY="68.0" mnemonicParsing="false" onAction="#handleSearchButton"
+            text="Search" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
+    <Button layoutX="487.0" layoutY="25.0" mnemonicParsing="false"
+            onAction="#handleAddCourseButton" text="Add Course" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
+    <Button layoutX="67.0" mnemonicParsing="false" onAction="#handleMyReviewsButton"
+            text="My Reviews" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
+    <Button mnemonicParsing="false" onAction="#handleLogOutButton" text="Log Out"
+            textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
 </AnchorPane>

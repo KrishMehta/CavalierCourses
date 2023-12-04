@@ -7,24 +7,26 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.MyReviewsController">
-    <children>
-        <TableView fx:id="table" layoutY="73.0" prefHeight="328.0" prefWidth="600.0">
-            <columns>
-                <TableColumn fx:id="subjectColumn" editable="false" prefWidth="200.0" text="Subject" />
-                <TableColumn fx:id="numberColumn" editable="false" prefWidth="200.0" text="Number" />
-                <TableColumn fx:id="ratingColumn" editable="false" minWidth="0.0" prefWidth="200.0" text="Rating" />
-            </columns>
-        </TableView>
-        <Text fill="#e57200" layoutX="240.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="My Reviews" textAlignment="CENTER">
-            <font>
-                <Font size="24.0" />
-            </font>
-        </Text>
-        <Button fx:id="backButton" layoutX="14.0" layoutY="11.0" mnemonicParsing="false" onAction="#handleBackButton" text="Back" textAlignment="CENTER">
-            <font>
-                <Font size="14.0" />
-            </font>
-        </Button>
-    </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+            prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/17.0.9"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.MyReviewsController">
+    <TableView fx:id="table" layoutY="73.0" prefHeight="328.0" prefWidth="600.0">
+        <columns>
+            <TableColumn fx:id="subjectColumn" editable="false" prefWidth="200.0" text="Subject"/>
+            <TableColumn fx:id="numberColumn" editable="false" prefWidth="200.0" text="Number"/>
+            <TableColumn fx:id="ratingColumn" editable="false" minWidth="0.0" prefWidth="200.0" text="Rating"/>
+        </columns>
+    </TableView>
+    <Text fill="#e57200" layoutX="240.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="My Reviews"
+          textAlignment="CENTER">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Text>
+    <Button layoutX="14.0" layoutY="11.0" mnemonicParsing="false" onAction="#handleBackButton"
+            text="Back" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
 </AnchorPane>

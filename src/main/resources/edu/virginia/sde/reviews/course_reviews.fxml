@@ -9,111 +9,128 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseReviewsController">
-    <children>
-        <Text fx:id="courseText" fill="#e57200" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review" textAlignment="CENTER" wrappingWidth="517.2809524238378">
-            <font>
-                <Font size="24.0" />
-            </font>
-        </Text>
-        <TableView fx:id="table" layoutX="1.0" layoutY="69.0" prefHeight="206.0" prefWidth="475.0">
-            <columns>
-                <TableColumn fx:id="ratingColumn" editable="false" prefWidth="68.11982667446136" text="Rating" />
-            <TableColumn fx:id="commentColumn" prefWidth="248.0" text="Comment" />
-            <TableColumn fx:id="timestampColumn" prefWidth="157.5" text="Timestamp" />
-            </columns>
-        </TableView>
-      <RadioButton fx:id="rating1" layoutX="35.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </RadioButton>
-      <RadioButton fx:id="rating2" layoutX="85.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </RadioButton>
-      <RadioButton fx:id="rating3" layoutX="135.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </RadioButton>
-      <RadioButton fx:id="rating4" layoutX="185.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </RadioButton>
-      <RadioButton fx:id="rating5" layoutX="235.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </RadioButton>
-      <Text fill="WHITE" layoutX="40.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="1" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="90.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="2" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="140.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="3" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="190.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="4" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="240.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="5" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="25.0" layoutY="335.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Worst" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="230.0" layoutY="335.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Best" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="91.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rating (Required)" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <TextField fx:id="comment" layoutX="289.0" layoutY="322.0" prefHeight="62.0" prefWidth="210.0" />
-      <Text fill="WHITE" layoutX="338.0" layoutY="304.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Comment (Optional)" textAlignment="CENTER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Button fx:id="saveButton" layoutX="520.0" layoutY="309.0" mnemonicParsing="false" onAction="#handleSaveButton" text="Save" />
-      <Button fx:id="deleteButton" layoutX="517.0" layoutY="352.0" mnemonicParsing="false" onAction="#handleDeleteButton" text="Delete" />
-      <Button fx:id="courseSearchButton" layoutX="1.0" layoutY="1.0" mnemonicParsing="false" onAction="#handleCourseSearchButton" text="Course Search">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
-      <Text fx:id="ratingText" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="—" textAlignment="CENTER" wrappingWidth="119.9091796875">
-         <font>
-            <Font size="24.0" />
-         </font></Text>
-      <Text fx:id="avgRating1" fill="#e57200" layoutX="476.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Average Rating" textAlignment="CENTER" wrappingWidth="119.9091796875">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Text>
-      <Button fx:id="myReviewsButton" layoutX="510.0" layoutY="1.0" mnemonicParsing="false" onAction="#handleMyReviewsButton" text="My Reviews">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
-    </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+            prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/17.0.9"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseReviewsController">
+    <Text fx:id="courseText" fill="#e57200" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review"
+          textAlignment="CENTER" wrappingWidth="517.2809524238378">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Text>
+    <TableView fx:id="table" layoutX="1.0" layoutY="69.0" prefHeight="206.0" prefWidth="475.0">
+        <columns>
+            <TableColumn fx:id="ratingColumn" editable="false" prefWidth="68.11982667446136" text="Rating"/>
+            <TableColumn fx:id="commentColumn" prefWidth="248.0" text="Comment"/>
+            <TableColumn fx:id="timestampColumn" prefWidth="157.5" text="Timestamp"/>
+        </columns>
+    </TableView>
+    <RadioButton fx:id="rating1" layoutX="35.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </RadioButton>
+    <RadioButton fx:id="rating2" layoutX="85.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </RadioButton>
+    <RadioButton fx:id="rating3" layoutX="135.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </RadioButton>
+    <RadioButton fx:id="rating4" layoutX="185.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </RadioButton>
+    <RadioButton fx:id="rating5" layoutX="235.0" layoutY="365.0" mnemonicParsing="false" textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </RadioButton>
+    <Text fill="WHITE" layoutX="40.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="1"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="90.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="2"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="140.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="3"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="190.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="4"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="240.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="5"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="25.0" layoutY="335.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Worst"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="230.0" layoutY="335.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Best"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Text fill="WHITE" layoutX="91.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rating (Required)"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <TextField fx:id="comment" layoutX="289.0" layoutY="322.0" prefHeight="62.0" prefWidth="210.0"/>
+    <Text fill="WHITE" layoutX="338.0" layoutY="304.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Comment (Optional)"
+          textAlignment="CENTER">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Button layoutX="520.0" layoutY="309.0" mnemonicParsing="false" onAction="#handleSaveButton"
+            text="Save"/>
+    <Button layoutX="517.0" layoutY="352.0" mnemonicParsing="false" onAction="#handleDeleteButton"
+            text="Delete"/>
+    <Button layoutX="1.0" layoutY="1.0" mnemonicParsing="false"
+            onAction="#handleCourseSearchButton" text="Course Search">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
+    <Text fx:id="ratingText" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0"
+          text="—" textAlignment="CENTER" wrappingWidth="119.9091796875">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Text>
+    <Text fill="#e57200" layoutX="476.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0"
+          text="Average Rating" textAlignment="CENTER" wrappingWidth="119.9091796875">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Text>
+    <Button layoutX="510.0" layoutY="1.0" mnemonicParsing="false"
+            onAction="#handleMyReviewsButton" text="My Reviews">
+        <font>
+            <Font size="14.0"/>
+        </font>
+    </Button>
 </AnchorPane>
