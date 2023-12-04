@@ -39,6 +39,9 @@ public class MyReviewsController {
         // Prompt: How to retrieve the primary keys of a tableView when clicking on a row
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
+                CourseService courseService = new CourseService();
+                Course course = courseService.getCourse(newSelection.getCourse());
+                CourseSearchController.setCourseID(course.getId());
                 Stage stage = (Stage) table.getScene().getWindow();
                 SceneUtil.switchScene(stage, "course_reviews.fxml");
             }

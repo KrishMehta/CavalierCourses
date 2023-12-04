@@ -48,6 +48,10 @@ public class CourseSearchController {
         return courseID;
     }
 
+    public static void setCourseID(int courseID) {
+        CourseSearchController.courseID = courseID;
+    }
+
     @FXML
     private void initialize() {
         populateTable();
