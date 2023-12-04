@@ -17,8 +17,6 @@ public class UserService {
     private static Session session;
 
     public User createNewUser(TextField username, TextField password) {
-        // AI Agent: ChatGPT
-        // Prompt: How do you display an error in JavaFX?
         if (username.getText().isEmpty()) {
             Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
                     "The username field is empty. Please choose a username.");
@@ -63,18 +61,18 @@ public class UserService {
         session.beginTransaction();
 
         try {
-            Query<User> query = session.createQuery("SELECT user FROM User user WHERE " +
-                    "user.username = :username AND user.password = :password", User.class);
+            Query<User> query = session.createQuery("FROM User user WHERE user.username = :username " +
+                    "AND user.password = :password", User.class);
             query.setParameter("username", username.getText());
             query.setParameter("password", password.getText());
             User user = query.uniqueResult();
             session.getTransaction().commit();
             return user;
         } catch (Exception e) {
-            if (session.getTransaction().isActive()) {
-                session.getTransaction().rollback();
-            }
-            throw e;
+            session.getTransaction().rollback();
+            return null;
+        } finally {
+            session.close();
         }
     }
 
