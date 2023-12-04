@@ -37,22 +37,13 @@ public class CourseService {
     }
 
     private boolean doesCourseAlreadyExist(String subject, String number, String name) {
-        session = HibernateUtil.getSessionFactory().openSession();
-        try {
-            session.beginTransaction();
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Long> query = session.createQuery("SELECT COUNT(course) FROM Course course WHERE " +
                     "course.subject = :subject AND course.number = :number AND course.name = :name", Long.class);
             query.setParameter("subject", subject);
             query.setParameter("number", number);
             query.setParameter("name", name);
-            long count = query.getSingleResult();
-            session.getTransaction().commit();
-            return count > 0;
-        } catch (Exception e) {
-            if (session.getTransaction().isActive()) {
-                session.getTransaction().rollback();
-            }
-            throw e;
+            return query.getSingleResult() > 0;
         }
     }
 
