@@ -97,9 +97,9 @@ public class CourseSearchController {
             TextField numberField = (TextField) grid.getChildren().get(3);
             TextField titleField = (TextField) grid.getChildren().get(5);
 
-            String subject = subjectField.getText().toUpperCase();
-            String number = numberField.getText();
-            String title = titleField.getText();
+            String subject = subjectField.getText().toUpperCase().trim();
+            String number = numberField.getText().trim();
+            String title = titleField.getText().trim();
 
             if (isValidInput(subject, number, title)) {
                 CourseService service = new CourseService();
