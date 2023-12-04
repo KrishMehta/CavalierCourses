@@ -95,7 +95,7 @@ public class CourseReviewsController {
                     return new IllegalStateException("No Rating Selected");
                 });
 
-        String commentText = comment.getText();
+        String commentText = comment.getText().trim();
 
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
