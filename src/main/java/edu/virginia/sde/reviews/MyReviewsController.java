@@ -26,12 +26,12 @@ public class MyReviewsController {
     @FXML
     private TableColumn<Review, String> ratingColumn;
 
-    private User reviewer;
+    private User user;
 
     @FXML
     private void initialize() {
         UserService userService = new UserService();
-        reviewer = userService.getUser();
+        user = userService.getUser();
 
         populateTable();
 
@@ -47,7 +47,7 @@ public class MyReviewsController {
 
     public void populateTable() {
         ReviewService reviewService = new ReviewService();
-        List<Review> reviews = reviewService.getReviewsForReviewer(reviewer);
+        List<Review> reviews = reviewService.getReviewsForReviewer(user);
         ObservableList<Review> reviewsObservableList = FXCollections.observableArrayList(reviews);
 
         subjectColumn.setCellValueFactory(cellData ->
