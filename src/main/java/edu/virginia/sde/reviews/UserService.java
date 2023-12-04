@@ -1,7 +1,6 @@
 package edu.virginia.sde.reviews;
 
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.TextField;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
@@ -14,7 +13,7 @@ import java.util.logging.Logger;
 
 public class UserService {
 
-    public User createNewUser(TextField username, TextField password) {
+    public User createNewUser(String username, String password) {
         if (validateUser(username, password)) return null;
 
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
@@ -23,8 +22,8 @@ public class UserService {
 
         try {
             User user = new User();
-            user.setUsername(username.getText());
-            user.setPassword(password.getText());
+            user.setUsername(username);
+            user.setPassword(password);
 
             session.persist(user);
             session.getTransaction().commit();
@@ -38,28 +37,28 @@ public class UserService {
         }
     }
 
-    public User logInUser(TextField username, TextField password) {
+    public User logInUser(String username, String password) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
 
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<User> query = session.createQuery("FROM User user WHERE " +
                     "user.username = :username AND user.password = :password", User.class);
-            query.setParameter("username", username.getText());
-            query.setParameter("password", password.getText());
+            query.setParameter("username", username);
+            query.setParameter("password", password);
             return query.uniqueResult();
         } catch (Exception e) {
             return null;
         }
     }
 
-    private boolean validateUser(TextField username, TextField password) {
+    private boolean validateUser(String username, String password) {
         String errorMessage = null;
 
-        if (username.getText().isEmpty()) {
+        if (username.isEmpty()) {
             errorMessage = "The username field is empty. Please choose a username.";
-        } else if (isUsernameTaken(username.getText())) {
-            errorMessage = "The username '" + username.getText() + "' is taken. Please choose a different username.";
-        } else if (password.getLength() < 8) {
+        } else if (isUsernameTaken(username)) {
+            errorMessage = "The username '" + username + "' is taken. Please choose a different username.";
+        } else if (password.length() < 8) {
             errorMessage = "The password must be at least 8 characters. Please choose a new password.";
         }
 
