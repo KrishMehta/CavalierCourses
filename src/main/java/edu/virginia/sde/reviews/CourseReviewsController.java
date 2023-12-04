@@ -18,10 +18,10 @@ import java.util.OptionalDouble;
 public class CourseReviewsController {
 
     @FXML
-    private Text course;
+    private Text courseText;
 
     @FXML
-    private Text averageRating;
+    private Text ratingText;
 
     @FXML
     private TableView<Review> table;
@@ -53,46 +53,19 @@ public class CourseReviewsController {
     @FXML
     private TextField comment;
 
-    private Course courseSelected;
+    private Course course;
 
-    private User reviewer;
+    private User user;
 
     @FXML
     private void initialize() {
         UserService userService = new UserService();
-        reviewer = userService.getUser();
+        user = userService.getUser();
 
         CourseService courseService = new CourseService();
-        courseSelected = courseService.getCourse();
+        course = courseService.getCourse();
 
-        String courseTitle = courseSelected.getSubject() + " " + courseSelected.getNumber() + ": " + courseSelected.getName();
-        course.setText(courseTitle);
-
-        ReviewService reviewService = new ReviewService();
-        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
-        if (optionalAverageRating.isPresent()) {
-            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
-        }
-
-        if (reviewService.doesReviewAlreadyExist(courseSelected, reviewer)) {
-            Review review = reviewService.getReview(courseSelected, reviewer);
-            double ratingValue = review.getRating();
-            String commentText = review.getComment();
-
-            Map<Double, RadioButton> ratingButton = Map.of(
-                    1.0, rating1,
-                    2.0, rating2,
-                    3.0, rating3,
-                    4.0, rating4,
-                    5.0, rating5
-            );
-
-            RadioButton selectedButton = ratingButton.get(ratingValue);
-            selectedButton.setSelected(true);
-            comment.setText(commentText);
-        }
-
-        populateTable();
+        populateScreen();
 
         // IntelliJ's optimization: Collapse loop with stream 'forEach()'
         List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
@@ -111,7 +84,7 @@ public class CourseReviewsController {
                 rating5, 5.0
         );
 
-        double rating = buttonRating.entrySet().stream()
+        double ratingValue = buttonRating.entrySet().stream()
                 .filter(entry -> entry.getKey().isSelected())
                 .map(Map.Entry::getValue)
                 .findFirst()
@@ -127,11 +100,11 @@ public class CourseReviewsController {
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
         ReviewService reviewService = new ReviewService();
-        reviewService.saveReview(rating, commentText, timestamp, courseSelected, reviewer);
+        reviewService.saveReview(ratingValue, commentText, timestamp, course, user);
 
-        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
         if (optionalAverageRating.isPresent()) {
-            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+            ratingText.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
         }
 
         populateTable();
@@ -140,18 +113,18 @@ public class CourseReviewsController {
     @FXML
     private void handleDeleteButton() {
         ReviewService reviewService = new ReviewService();
-        reviewService.deleteReview(courseSelected, reviewer);
+        reviewService.deleteReview(course, user);
 
         List<RadioButton> buttons = Arrays.asList(rating1, rating2, rating3, rating4, rating5);
         buttons.forEach(button -> button.setSelected(false));
 
         comment.setText(null);
 
-        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(courseSelected);
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
         if (optionalAverageRating.isPresent()) {
-            averageRating.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+            ratingText.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
         } else {
-            averageRating.setText(null);
+            ratingText.setText(null);
         }
 
         populateTable();
@@ -162,9 +135,40 @@ public class CourseReviewsController {
         SceneUtil.switchScene(event, "course_search.fxml");
     }
 
+    private void populateScreen() {
+        String courseTitle = course.getSubject() + " " + course.getNumber() + ": " + course.getName();
+        courseText.setText(courseTitle);
+
+        ReviewService reviewService = new ReviewService();
+        OptionalDouble optionalAverageRating = reviewService.getAverageRatingForCourse(course);
+        if (optionalAverageRating.isPresent()) {
+            ratingText.setText(String.format("%.2f", optionalAverageRating.getAsDouble()));
+        }
+
+        if (reviewService.doesReviewAlreadyExist(course, user)) {
+            Review review = reviewService.getReview(course, user);
+            double ratingValue = review.getRating();
+            String commentText = review.getComment();
+
+            Map<Double, RadioButton> ratingButton = Map.of(
+                    1.0, rating1,
+                    2.0, rating2,
+                    3.0, rating3,
+                    4.0, rating4,
+                    5.0, rating5
+            );
+
+            RadioButton selectedButton = ratingButton.get(ratingValue);
+            selectedButton.setSelected(true);
+            comment.setText(commentText);
+        }
+
+        populateTable();
+    }
+
     private void populateTable() {
         ReviewService reviewService = new ReviewService();
-        List<Review> reviews = reviewService.getReviewsForCourse(courseSelected);
+        List<Review> reviews = reviewService.getReviewsForCourse(course);
         ObservableList<Review> observableList = FXCollections.observableArrayList(reviews);
 
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));

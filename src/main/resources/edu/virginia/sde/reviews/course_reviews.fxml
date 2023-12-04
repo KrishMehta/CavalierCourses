@@ -11,7 +11,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseReviewsController">
     <children>
-        <Text fx:id="course" fill="#e57200" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review" textAlignment="CENTER" wrappingWidth="517.2809524238378">
+        <Text fx:id="courseText" fill="#e57200" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review" textAlignment="CENTER" wrappingWidth="517.2809524238378">
             <font>
                 <Font size="24.0" />
             </font>
@@ -101,7 +101,7 @@
             <Font size="14.0" />
          </font>
       </Button>
-      <Text fx:id="averageRating" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="—" textAlignment="CENTER" wrappingWidth="119.9091796875">
+      <Text fx:id="ratingText" fill="#e57200" layoutX="476.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="—" textAlignment="CENTER" wrappingWidth="119.9091796875">
          <font>
             <Font size="24.0" />
          </font></Text>
