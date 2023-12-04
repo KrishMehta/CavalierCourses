@@ -53,7 +53,7 @@ public class CourseSearchController {
         populateTable();
 
         // AI Agent: ChatGPT
-        // Prompt: How to retrieve the primary keys of a tableView when clicking on a row
+        // Prompt: How do I retrieve the primary keys of a table view when clicking on a row
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 courseID = newSelection.getId();
@@ -70,10 +70,10 @@ public class CourseSearchController {
         String titleText = title.getText().toLowerCase();
 
         CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> masterList = FXCollections.observableArrayList(allCourses);
+        List<Course> courses = courseService.getAllCourses();
+        ObservableList<Course> coursesList = FXCollections.observableArrayList(courses);
 
-        FilteredList<Course> filteredList = new FilteredList<>(masterList, course -> {
+        FilteredList<Course> filteredList = new FilteredList<>(coursesList, course -> {
             boolean subjectMatches = subjectText.isEmpty() || course.getSubject().toLowerCase().equals(subjectText);
             boolean numberMatches = numberText.isEmpty() || course.getNumber().toLowerCase().equals(numberText);
             boolean titleMatches = titleText.isEmpty() || course.getName().toLowerCase().contains(titleText);
@@ -110,6 +110,36 @@ public class CourseSearchController {
                 alert.display();
             }
         }
+    }
+
+    @FXML
+    private void handleMyReviewsButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "my_reviews.fxml");
+    }
+
+    @FXML
+    private void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    public void populateTable() {
+        CourseService courseService = new CourseService();
+        List<Course> allCourses = courseService.getAllCourses();
+        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
+
+        subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
+        numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+        titleColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        ratingColumn.setCellValueFactory(cellData -> {
+            Course course = cellData.getValue();
+            Double rating = course.getRating();
+            return rating != null
+                    ? new ReadOnlyStringWrapper(String.format("%.2f", rating))
+                    : new ReadOnlyStringWrapper();
+        });
+
+        table.setItems(observableList);
     }
 
     private Dialog<ButtonType> createPopUp() {
@@ -150,36 +180,6 @@ public class CourseSearchController {
         boolean isTitleValid = !title.isEmpty() && title.length() <= 50;
 
         return isSubjectValid && isNumberValid && isTitleValid;
-    }
-
-    public void populateTable() {
-        CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
-
-        subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
-        numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
-        titleColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-
-        ratingColumn.setCellValueFactory(cellData -> {
-            Course course = cellData.getValue();
-            Double rating = course.getRating();
-            return rating != null
-                    ? new ReadOnlyStringWrapper(String.format("%.2f", rating))
-                    : new ReadOnlyStringWrapper();
-        });
-
-        table.setItems(observableList);
-    }
-
-    @FXML
-    private void handleMyReviewsButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "my_reviews.fxml");
-    }
-
-    @FXML
-    private void handleLogOutButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "login.fxml");
     }
 
 }
