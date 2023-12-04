@@ -82,10 +82,11 @@ public class UserService {
     }
 
     public User getUser() {
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        Query<User> query = session.createQuery("FROM User user WHERE user.id = :id", User.class);
-        query.setParameter("id", LoginController.getUserID());
-        return query.getSingleResult();
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.get(User.class, LoginController.getUserID());
+        } catch (Exception e) {
+            return null;
+        }
     }
 
 }
