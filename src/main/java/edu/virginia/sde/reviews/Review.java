@@ -28,17 +28,17 @@ public class Review {
 
     @ManyToOne
     @JoinColumn(name = "REVIEWER_ID", nullable = false)
-    private User reviewer;
+    private User user;
 
     public Review() {
     }
 
-    public Review(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
+    public Review(double rating, String comment, Timestamp timestamp, Course course, User user) {
         this.rating = rating;
         this.comment = comment;
         this.timestamp = timestamp;
         this.course = course;
-        this.reviewer = reviewer;
+        this.user = user;
     }
 
     public int getId() {
@@ -81,12 +81,12 @@ public class Review {
         this.course = course;
     }
 
-    public User getReviewer() {
-        return reviewer;
+    public User getUser() {
+        return user;
     }
 
-    public void setReviewer(User reviewer) {
-        this.reviewer = reviewer;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @Override
@@ -97,7 +97,7 @@ public class Review {
                 ", comment='" + comment + '\'' +
                 ", timestamp=" + timestamp +
                 ", course=" + course +
-                ", reviewer=" + reviewer +
+                ", user=" + user +
                 '}';
     }
 

@@ -12,14 +12,14 @@ import java.util.logging.Logger;
 
 public class ReviewService {
 
-    public void saveReview(double rating, String comment, Timestamp timestamp, Course course, User reviewer) {
+    public void saveReview(double rating, String comment, Timestamp timestamp, Course course, User user) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
         try {
-            if (doesReviewAlreadyExist(course, reviewer)) {
-                deleteReview(course, reviewer);
+            if (doesReviewAlreadyExist(course, user)) {
+                deleteReview(course, user);
             }
 
             Review review = new Review();
@@ -27,7 +27,7 @@ public class ReviewService {
             review.setComment(comment);
             review.setTimestamp(timestamp);
             review.setCourse(course);
-            review.setReviewer(reviewer);
+            review.setUser(user);
 
             session.persist(review);
             session.getTransaction().commit();
@@ -46,16 +46,16 @@ public class ReviewService {
         }
     }
 
-    public void deleteReview(Course course, User reviewer) {
+    public void deleteReview(Course course, User user) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
         try {
             Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course AND " +
-                    "review.reviewer = :reviewer", Review.class);
+                    "review.user = :user", Review.class);
             query.setParameter("course", course);
-            query.setParameter("reviewer", reviewer);
+            query.setParameter("user", user);
 
             Review review = query.uniqueResult();
 
@@ -78,12 +78,12 @@ public class ReviewService {
         }
     }
 
-    public boolean doesReviewAlreadyExist(Course course, User reviewer) {
+    public boolean doesReviewAlreadyExist(Course course, User user) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Long> query = session.createQuery("SELECT COUNT(review) FROM Review review WHERE " +
-                    "review.course = :course AND review.reviewer = :reviewer", Long.class);
+                    "review.course = :course AND review.user = :user", Long.class);
             query.setParameter("course", course);
-            query.setParameter("reviewer", reviewer);
+            query.setParameter("user", user);
             return query.getSingleResult() > 0;
         }
     }
@@ -99,23 +99,23 @@ public class ReviewService {
         }
     }
 
-    public List<Review> getReviewsForReviewer(User reviewer) {
+    public List<Review> getReviewsForReviewer(User user) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Review> query = session.createQuery("FROM Review review WHERE " +
-                    "review.reviewer = :reviewer", Review.class);
-            query.setParameter("reviewer", reviewer);
+                    "review.user = :user", Review.class);
+            query.setParameter("user", user);
             return query.getResultList();
         } catch (Exception e) {
             return Collections.emptyList();
         }
     }
 
-    public Review getReview(Course course, User reviewer) {
+    public Review getReview(Course course, User user) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Review> query = session.createQuery("FROM Review review WHERE " +
-                    "review.course = :course AND review.reviewer = :reviewer", Review.class);
+                    "review.course = :course AND review.user = :user", Review.class);
             query.setParameter("course", course);
-            query.setParameter("reviewer", reviewer);
+            query.setParameter("user", user);
             return query.uniqueResult();
         } catch (Exception e) {
             return null;
