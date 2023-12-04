@@ -82,20 +82,11 @@ public class UserService {
     }
 
     private boolean isUsernameTaken(String username) {
-        session = HibernateUtil.getSessionFactory().openSession();
-        try {
-            session.beginTransaction();
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Long> query = session.createQuery("SELECT COUNT(user) FROM User user WHERE " +
                     "user.username = :username", Long.class);
             query.setParameter("username", username);
-            long count = query.getSingleResult();
-            session.getTransaction().commit();
-            return count > 0;
-        } catch (Exception e) {
-            if (session.getTransaction().isActive()) {
-                session.getTransaction().rollback();
-            }
-            throw e;
+            return query.getSingleResult() > 0;
         }
     }
 
