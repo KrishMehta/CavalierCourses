@@ -39,14 +39,21 @@ public class UserService {
             session = HibernateUtil.getSessionFactory().openSession();
             session.beginTransaction();
 
-            User user = new User();
-            user.setUsername(username.getText());
-            user.setPassword(password.getText());
+            try {
+                User user = new User();
+                user.setUsername(username.getText());
+                user.setPassword(password.getText());
 
-            session.persist(user);
-            session.getTransaction().commit();
+                session.persist(user);
+                session.getTransaction().commit();
 
-            return user;
+                return user;
+            } catch (Exception e) {
+                session.getTransaction().rollback();
+                return null;
+            } finally {
+                session.close();
+            }
         }
     }
 
@@ -97,5 +104,3 @@ public class UserService {
     }
 
 }
-
-
