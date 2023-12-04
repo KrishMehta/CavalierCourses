@@ -137,7 +137,7 @@ public class CourseReviewsController {
 
     @FXML
     private void handleMyReviewsButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "course_search.fxml");
+        SceneUtil.switchScene(event, "my_reviews.fxml");
     }
 
     private void populateScreen() {
