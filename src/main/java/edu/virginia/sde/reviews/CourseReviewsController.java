@@ -131,7 +131,12 @@ public class CourseReviewsController {
     }
 
     @FXML
-    private void handleBackButton(ActionEvent event) {
+    private void handleCourseSearchButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "course_search.fxml");
+    }
+
+    @FXML
+    private void handleMyReviewsButton(ActionEvent event) {
         SceneUtil.switchScene(event, "course_search.fxml");
     }
 
