@@ -48,6 +48,19 @@ public class CourseService {
         }
     }
 
+    public Course getCourse(Course course) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<Course> query = session.createQuery("FROM Course course WHERE " +
+                    "course.subject = :subject AND course.number = :number AND course.rating =:rating", Course.class);
+            query.setParameter("subject", course.getSubject());
+            query.setParameter("number", course.getNumber());
+            query.setParameter("rating", course.getRating());
+            return query.uniqueResult();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public Course getCourse() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             return session.get(Course.class, CourseSearchController.getCourseID());
