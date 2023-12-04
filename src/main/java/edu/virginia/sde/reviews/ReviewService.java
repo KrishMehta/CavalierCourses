@@ -94,7 +94,8 @@ public class ReviewService {
 
     public List<Review> getReviewsForCourse(Course course) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course", Review.class);
+            Query<Review> query = session.createQuery("FROM Review review WHERE " +
+                    "review.course = :course", Review.class);
             query.setParameter("course", course);
             return query.getResultList();
         } catch (Exception e) {
@@ -104,7 +105,8 @@ public class ReviewService {
 
     public List<Review> getReviewsForReviewer(User reviewer) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Query<Review> query = session.createQuery("FROM Review review WHERE review.reviewer = :reviewer", Review.class);
+            Query<Review> query = session.createQuery("FROM Review review WHERE " +
+                    "review.reviewer = :reviewer", Review.class);
             query.setParameter("reviewer", reviewer);
             return query.getResultList();
         } catch (Exception e) {
