@@ -42,22 +42,15 @@ public class UserService {
 
     public User logInUser(TextField username, TextField password) {
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-        session = HibernateUtil.getSessionFactory().openSession();
-        session.beginTransaction();
 
-        try {
-            Query<User> query = session.createQuery("FROM User user WHERE user.username = :username " +
-                    "AND user.password = :password", User.class);
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<User> query = session.createQuery("FROM User user WHERE " +
+                    "user.username = :username AND user.password = :password", User.class);
             query.setParameter("username", username.getText());
             query.setParameter("password", password.getText());
-            User user = query.uniqueResult();
-            session.getTransaction().commit();
-            return user;
+            return query.uniqueResult();
         } catch (Exception e) {
-            session.getTransaction().rollback();
             return null;
-        } finally {
-            session.close();
         }
     }
 
