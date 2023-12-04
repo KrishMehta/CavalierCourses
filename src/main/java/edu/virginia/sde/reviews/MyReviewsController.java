@@ -36,7 +36,7 @@ public class MyReviewsController {
         populateTable();
 
         // AI Agent: ChatGPT
-        // Prompt: How to retrieve the primary keys of a tableView when clicking on a row
+        // Prompt: How do I retrieve the primary keys of a table view when clicking on a row
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 CourseService courseService = new CourseService();

@@ -174,10 +174,11 @@ public class CourseReviewsController {
     private void populateTable() {
         ReviewService reviewService = new ReviewService();
         List<Review> reviews = reviewService.getReviewsForCourse(course);
-        ObservableList<Review> observableList = FXCollections.observableArrayList(reviews);
+        ObservableList<Review> reviewsList = FXCollections.observableArrayList(reviews);
 
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
         commentColumn.setCellValueFactory(new PropertyValueFactory<>("comment"));
+        // https://piazza.com/class/lkwl87telwt44w/post/784
         commentColumn.setCellFactory(column -> {
             var cell = new TableCell<Review, String>();
             Text text = new Text();
@@ -188,7 +189,7 @@ public class CourseReviewsController {
             return cell;
         });
         timestampColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
-        table.setItems(observableList);
+        table.setItems(reviewsList);
     }
 
 }

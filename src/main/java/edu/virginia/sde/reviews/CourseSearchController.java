@@ -128,8 +128,8 @@ public class CourseSearchController {
 
     public void populateTable() {
         CourseService courseService = new CourseService();
-        List<Course> allCourses = courseService.getAllCourses();
-        ObservableList<Course> observableList = FXCollections.observableArrayList(allCourses);
+        List<Course> courses = courseService.getAllCourses();
+        ObservableList<Course> coursesList = FXCollections.observableArrayList(courses);
 
         subjectColumn.setCellValueFactory(new PropertyValueFactory<>("subject"));
         numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
@@ -143,7 +143,7 @@ public class CourseSearchController {
                     : new ReadOnlyStringWrapper();
         });
 
-        table.setItems(observableList);
+        table.setItems(coursesList);
     }
 
     private Dialog<ButtonType> createPopUp() {
