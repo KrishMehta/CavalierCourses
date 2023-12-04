@@ -40,10 +40,10 @@ public class CourseService {
     private boolean doesCourseAlreadyExist(String subject, String number, String name) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Long> query = session.createQuery("SELECT COUNT(course) FROM Course course WHERE " +
-                    "course.subject = :subject AND course.number = :number AND course.name = :name", Long.class);
+                    "course.subject = :subject AND course.number = :number AND LOWER(course.name) = :name", Long.class);
             query.setParameter("subject", subject);
             query.setParameter("number", number);
-            query.setParameter("name", name);
+            query.setParameter("name", name.toLowerCase());
             return query.getSingleResult() > 0;
         }
     }
