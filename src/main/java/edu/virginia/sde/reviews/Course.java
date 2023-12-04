@@ -25,7 +25,7 @@ public class Course {
     @Column(name = "RATING")
     private Double rating;
 
-    @OneToMany(mappedBy = "course")
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
     private List<Review> reviews;
 
     public Course() {
