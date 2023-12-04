@@ -14,13 +14,11 @@ import java.util.logging.Logger;
 
 public class UserService {
 
-    private static Session session;
-
     public User createNewUser(TextField username, TextField password) {
         if (validateUser(username, password)) return null;
 
         Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-        session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().openSession();
         session.beginTransaction();
 
         try {
