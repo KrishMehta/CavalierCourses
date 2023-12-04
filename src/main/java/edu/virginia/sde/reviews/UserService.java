@@ -59,7 +59,7 @@ public class UserService {
         } else if (isUsernameTaken(username)) {
             errorMessage = "The username '" + username + "' is taken. Please choose a different username.";
         } else if (password.length() < 8) {
-            errorMessage = "The password must be at least 8 characters. Please choose a new password.";
+            errorMessage = "The password must be at least 8 characters.\nPlease choose a new password.";
         }
 
         if (errorMessage != null) {
