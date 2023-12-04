@@ -82,6 +82,16 @@ public class ReviewService {
         }
     }
 
+    public boolean doesReviewAlreadyExist(Course course, User reviewer) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<Long> query = session.createQuery("SELECT COUNT(review) FROM Review review WHERE " +
+                    "review.course = :course AND review.reviewer = :reviewer", Long.class);
+            query.setParameter("course", course);
+            query.setParameter("reviewer", reviewer);
+            return query.getSingleResult() > 0;
+        }
+    }
+
     public List<Review> getReviewsForCourse(Course course) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course", Review.class);
@@ -104,8 +114,8 @@ public class ReviewService {
 
     public Review getReview(Course course, User reviewer) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Query<Review> query = session.createQuery("FROM Review review WHERE review.course = :course AND " +
-                    "review.reviewer = :reviewer", Review.class);
+            Query<Review> query = session.createQuery("FROM Review review WHERE " +
+                    "review.course = :course AND review.reviewer = :reviewer", Review.class);
             query.setParameter("course", course);
             query.setParameter("reviewer", reviewer);
             return query.uniqueResult();
@@ -119,19 +129,6 @@ public class ReviewService {
             return session.createQuery("FROM Review", Review.class).getResultList();
         } catch (Exception e) {
             return Collections.emptyList();
-        }
-    }
-
-    public boolean doesReviewAlreadyExist(Course course, User reviewer) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Query<Long> query = session.createQuery("SELECT COUNT(review) FROM Review review WHERE " +
-                    "review.course = :course AND review.reviewer = :reviewer", Long.class);
-            query.setParameter("course", course);
-            query.setParameter("reviewer", reviewer);
-            long count = query.getSingleResult();
-            return count > 0;
-        } catch (Exception e) {
-            return false;
         }
     }
 
