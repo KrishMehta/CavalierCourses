@@ -57,7 +57,7 @@ public class LoginController {
             password.setText(visiblePassword.getText());
         }
         UserService userService = new UserService();
-        User user = userService.logInUser(username.getText(), password.getText());
+        User user = userService.logInUser(username.getText().trim(), password.getText());
         if (user != null) {
             userID = user.getId();
             SceneUtil.switchScene(event, "course_search.fxml");
