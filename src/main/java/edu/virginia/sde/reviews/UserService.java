@@ -17,41 +17,26 @@ public class UserService {
     private static Session session;
 
     public User createNewUser(TextField username, TextField password) {
-        if (username.getText().isEmpty()) {
-            Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
-                    "The username field is empty. Please choose a username.");
-            alert.display();
-            return null;
-        } else if (isUsernameTaken(username.getText())) {
-            Alert alert = new Alert(AlertType.ERROR, "Username Taken",
-                    "The username '" + username.getText() + "' is taken. Please choose a different username.");
-            alert.display();
-            return null;
-        } else if (password.getLength() < 8) {
-            Alert alert = new Alert(AlertType.ERROR, "Invalid Password",
-                    "The password must be at least 8 characters. Please choose a new password.");
-            alert.display();
-            return null;
-        } else {
-            Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
+        if (validateUser(username, password)) return null;
 
-            try {
-                User user = new User();
-                user.setUsername(username.getText());
-                user.setPassword(password.getText());
+        Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
+        session = HibernateUtil.getSessionFactory().openSession();
+        session.beginTransaction();
 
-                session.persist(user);
-                session.getTransaction().commit();
+        try {
+            User user = new User();
+            user.setUsername(username.getText());
+            user.setPassword(password.getText());
 
-                return user;
-            } catch (Exception e) {
-                session.getTransaction().rollback();
-                return null;
-            } finally {
-                session.close();
-            }
+            session.persist(user);
+            session.getTransaction().commit();
+
+            return user;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            return null;
+        } finally {
+            session.close();
         }
     }
 
@@ -74,6 +59,26 @@ public class UserService {
         } finally {
             session.close();
         }
+    }
+
+    private boolean validateUser(TextField username, TextField password) {
+        if (username.getText().isEmpty()) {
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Username",
+                    "The username field is empty. Please choose a username.");
+            alert.display();
+            return true;
+        } else if (isUsernameTaken(username.getText())) {
+            Alert alert = new Alert(AlertType.ERROR, "Username Taken",
+                    "The username '" + username.getText() + "' is taken. Please choose a different username.");
+            alert.display();
+            return true;
+        } else if (password.getLength() < 8) {
+            Alert alert = new Alert(AlertType.ERROR, "Invalid Password",
+                    "The password must be at least 8 characters. Please choose a new password.");
+            alert.display();
+            return true;
+        }
+        return false;
     }
 
     private boolean isUsernameTaken(String username) {
