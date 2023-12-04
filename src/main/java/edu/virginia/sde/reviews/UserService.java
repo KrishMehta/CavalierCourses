@@ -61,9 +61,7 @@ public class UserService {
         } else if (password.length() < 8) {
             errorMessage = "The password must be at least 8 characters.\nPlease choose a new password.";
         }
-        else if(username.contains(" ")){
-            errorMessage = "Username cannot contain spaces.\nPlease choose a different username.";
-        }
+
 
         if (errorMessage != null) {
             Alert alert = new Alert(AlertType.ERROR, "Validation Error", errorMessage);

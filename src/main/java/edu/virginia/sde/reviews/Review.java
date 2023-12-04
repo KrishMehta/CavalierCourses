@@ -62,6 +62,10 @@ public class Review {
     }
 
     public void setComment(String comment) {
+        if(comment.length()>=3000){
+            Alert alert = new Alert(javafx.scene.control.Alert.AlertType.ERROR, "Validation Error", "Comment length must be less than 3000");
+            alert.display();
+        }
         this.comment = comment;
     }
 
