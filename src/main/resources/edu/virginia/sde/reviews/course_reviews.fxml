@@ -12,7 +12,7 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
             prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/17.0.9"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseReviewsController">
-    <Text fx:id="courseText" fill="#e57200" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review"
+    <Text fx:id="courseText" fill="#e57200" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Review"
           textAlignment="CENTER" wrappingWidth="517.2809524238378">
         <font>
             <Font size="24.0"/>
