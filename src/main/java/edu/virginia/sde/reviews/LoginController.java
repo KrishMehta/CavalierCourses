@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 /**
@@ -27,6 +28,9 @@ public class LoginController {
 
     @FXML
     private MenuItem closeButton;
+
+    @FXML
+    private BorderPane borderPane;
 
     private static int userID;
 
@@ -76,6 +80,9 @@ public class LoginController {
     @FXML
     private void handleCloseButton() {
         Platform.exit();
+    }
+
+    public void initialize() {
     }
 
 }

@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -25,7 +26,7 @@ public class CreateNewUserController {
     private CheckBox showPasswordCheckBox;
 
     @FXML
-    private Button closeButton;
+    private MenuItem closeButton;
 
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
@@ -66,8 +67,7 @@ public class CreateNewUserController {
     // How to close the application with a button
     @FXML
     private void handleCloseButton() {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
-        stage.close();
+        Platform.exit();
     }
 
 }
