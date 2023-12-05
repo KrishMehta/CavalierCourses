@@ -27,7 +27,7 @@ public class LoginController {
     private CheckBox showPasswordCheckBox;
 
     @FXML
-    private MenuItem closeButton;
+    private Button closeButton;
 
     @FXML
     private BorderPane borderPane;
