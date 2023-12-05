@@ -1,12 +1,10 @@
 package edu.virginia.sde.reviews;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 /**
@@ -28,7 +26,7 @@ public class LoginController {
     private CheckBox showPasswordCheckBox;
 
     @FXML
-    private Button closeButton;
+    private MenuItem closeButton;
 
     private static int userID;
 
@@ -77,8 +75,7 @@ public class LoginController {
     // How to close the application with a button
     @FXML
     private void handleCloseButton() {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
-        stage.close();
+        Platform.exit();
     }
 
 }
