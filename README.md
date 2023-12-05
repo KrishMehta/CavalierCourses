@@ -9,29 +9,54 @@
 
 ## To Run
 
-[Add a brief description of which .java file to run, and what vm arguments are needed]
+To run the application, first ensure you are using JDK 17.0.9 and JavaFX 17.0.9. \
+\
+Next, add the following VM arguments to the run configurations: \
+`--module-path [PATH_TO_JAVAFX_LIB_FOLDER] --add-modules javafx.controls,javafx.fxml` \
+Note you will need to fill in [PATH_TO_JAVAFX_LIB_FOLDER] with the path to your own JavaFX lib folder. \
+\
+The application can then be run from the `CourseReviewsApplication.java` file.
 
 ## Contributions
 
 List the primary contributions of each author. It is recommended to update this with your contributions after each coding session.:
 
-### [Author 1 - replace this with their name]
+### [Author 1 - Krish Mehta]
 
-* Author 1 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Created CourseReviewsApplication class to run application
+* Configured and integrated Hibernate
+* Created FXML for Login scene
+* Created FXML for Create New User scene
+* Created FXML for Course Search scene
+* Created FXML for Course Reviews scene
+* Worked on FXML for My Reviews scene
+* Worked on LoginController class to handle backend of Login scene
+* Worked on CreateNewUserController class to handle backend of Create New User scene
+* Worked on CourseSearchController class to handle backend of Course Search scene
+* Worked on CourseReviewsController class to handle backend of Course Reviews scene
+* Worked on MyReviewsController class to handle backend of My Reviews scene
+* Created User class using Jakarta Persistence
+* Edited Course class using Jakarta Persistence
+* Edited Review class using Jakarta Persistence
+* Implemented `logInUser`, `createNewUser`, and `getUser` in UserService class
+* Worked on `addCourse` and `getCourse` in CourseService class
+* Implemented `saveReview`, `deleteReview` and `getReview` in ReviewService class
+* Created custom Alert class for displaying alert messages
+* Created SceneUtil class for handling scene switching
+* Refactored and reformatted
+* Tested application
 
-### [Darren Amona]
+### [Author 2 - Darren Amona]
 
 * Added the constraints and error popups for creating a username and password: password < 8, the username must be unique and nonnull
-* made the login logic that checks if the user enters the correct credentials it changes the scene, if not it displays an error popup
+* Made the login logic that checks if the user enters the correct credentials it changes the scene, if not it displays an error popup
 * Did the HQL for the Course and Review classes
 * Wrote the ReviewService which was the logic behind the Review database
 * Did some of the FXML using Scene Builder for the Course Review and did the whole scene for the My Review Scenes
 * Implemented wrap text for course reviews as well as deleting a review
 * Did some refactoring
 
-### [Grant Garland]
+### [Author 3 - Grant Garland]
 
 * Helped implement scene switching
 * Implemented show password checkbox and added TextField beneath PasswordField to hide/show
@@ -41,12 +66,17 @@ List the primary contributions of each author. It is recommended to update this 
 * Helped with FXML in Scene Builder
 * Helped refactor and test
 
-### [Author 4 - replace this with their name]
+### [Author 4 - Thomas DeCanio]
 
-* Author 4 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Implemented the handleSearchButton, matching subject and number exactly and matching to substrings of title
+* Fixed error messages for the popups in UserService not fully displaying 
+* Edited course reviews scene so that course information does not overlap with buttons
+* Edited course reviews scene so that average rating is better positioned
+* Bugfixed issue where courses in my reviews table were unclickable
+* Edited buttons to better match function and vice versa
+* Tested application and general bigfixing
+
 
 ## Issues
 
-List any known issues (bugs, incorrect behavior, etc.) at the time of submission.
+None

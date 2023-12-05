@@ -57,13 +57,11 @@ public class UserService {
         if (username.isEmpty()) {
             errorMessage = "The username field is empty. Please choose a username.";
         } else if (isUsernameTaken(username)) {
-            errorMessage = "The username '" + username + "' is taken. Please choose a different username.";
+            errorMessage = "The username '" + username + "' is taken.\nPlease choose a different username.";
         } else if (password.length() < 8) {
-            errorMessage = "The password must be at least 8 characters. Please choose a new password.";
+            errorMessage = "The password must be at least 8 characters.\nPlease choose a new password.";
         }
-        else if(username.contains(" ")){
-            errorMessage = "Username cannot contain spaces.\nPlease choose a different username.";
-        }
+
 
         if (errorMessage != null) {
             Alert alert = new Alert(AlertType.ERROR, "Validation Error", errorMessage);
