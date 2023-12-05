@@ -26,7 +26,7 @@ public class CreateNewUserController {
     private CheckBox showPasswordCheckBox;
 
     @FXML
-    private MenuItem closeButton;
+    private Button closeButton;
 
     // https://www.youtube.com/watch?v=cG9VV8wbOC0
     // Used to switch between visible password and hidden password
