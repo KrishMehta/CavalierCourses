@@ -21,11 +21,15 @@ List the primary contributions of each author. It is recommended to update this 
 * as a bulleted list
 * each line starts with an asterisk and a space
 
-### [Author 2 - replace this with their name]
+### [Darren Amona]
 
-* Author 2 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Added the constraints and error popups for creating a username and password: password < 8, the username must be unique and nonnull
+* made the login logic that checks if the user enters the correct credentials it changes the scene, if not it displays an error popup
+* Did the HQL for the Course and Review classes
+* Wrote the ReviewService which was the logic behind the Review database
+* Did some of the FXML using Scene Builder for the Course Review and did the whole scene for the My Review Scenes
+* Implemented wrap text for course reviews as well as deleting a review
+* Did some refactoring
 
 ### [Grant Garland]
 
