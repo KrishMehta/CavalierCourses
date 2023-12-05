@@ -33,9 +33,13 @@ List the primary contributions of each author. It is recommended to update this 
 
 ### [Grant Garland]
 
-* Author 3 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Helped implement scene switching
+* Implemented show password checkbox and added TextField beneath PasswordField to hide/show
+* Created pop-ups for successfully creating account or errors for creating new account and login
+* Implemented the addCourse method in CourseService and checks to see if the course already exists
+* Initialized tableView with courses in course search and updates after new course is added
+* Helped with FXML in Scene Builder
+* Helped refactor and test
 
 ### [Author 4 - replace this with their name]
 
