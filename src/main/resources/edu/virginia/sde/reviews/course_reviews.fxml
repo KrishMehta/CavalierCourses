@@ -40,9 +40,6 @@
    <BorderPane layoutX="41.0" layoutY="98.0" prefHeight="386.0" prefWidth="683.0">
       <center>
           <TableView fx:id="table" prefHeight="206.0" prefWidth="475.0">
-              <placeholder>
-                  <Label text="No Reviews Added"/>
-              </placeholder>
               <columns>
                   <TableColumn fx:id="ratingColumn" editable="false" prefWidth="92.00000381469727" text="Rating" />
                   <TableColumn fx:id="commentColumn" prefWidth="426.2856750488281" text="Comment" />
