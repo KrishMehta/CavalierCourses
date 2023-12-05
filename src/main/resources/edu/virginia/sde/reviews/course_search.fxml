@@ -46,7 +46,7 @@
             <Font size="14.0" />
         </font>
     </Button>
-   <Pane layoutY="1.0" prefHeight="25.0" prefWidth="1024.0" style="-fx-background-color: #F0F0F0;">
+   <Pane prefHeight="25.0" prefWidth="1024.0" style="-fx-background-color: #F0F0F0;">
       <children>
          <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleCloseButton" style="-fx-background-radius: 0;" text="Close" />
          <Button fx:id="logoutButon" layoutX="45.0" mnemonicParsing="false" onAction="#handleLogOutButton" style="-fx-background-radius: 0;" text="Logout" />

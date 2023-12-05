@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -192,4 +193,11 @@ public class CourseReviewsController {
         table.setItems(reviewsList);
     }
 
+    public void handleCloseButton(ActionEvent event) {
+        Platform.exit();
+    }
+
+    public void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
+    }
 }
