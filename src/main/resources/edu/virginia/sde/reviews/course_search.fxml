@@ -20,9 +20,6 @@
    <BorderPane layoutY="112.0">
       <center>
           <TableView fx:id="table" prefHeight="500.0" prefWidth="900.0" translateX="55.0">
-              <placeholder>
-                  <Label text="No Courses Added"/>
-              </placeholder>
               <columns>
                   <TableColumn fx:id="subjectColumn" editable="false" prefWidth="150.0" text="Subject" />
                   <TableColumn fx:id="numberColumn" editable="false" prefWidth="150.0" text="Number" />

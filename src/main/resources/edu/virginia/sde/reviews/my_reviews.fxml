@@ -25,9 +25,6 @@
       </children>
    </Pane>
     <TableView fx:id="table" layoutX="84.0" layoutY="99.0" prefHeight="459.0" prefWidth="854.0">
-        <placeholder>
-            <Label text="No Reviews Added"/>
-        </placeholder>
         <columns>
             <TableColumn fx:id="subjectColumn" editable="false" prefWidth="418.85709381103516" text="Subject" />
             <TableColumn fx:id="numberColumn" editable="false" prefWidth="206.2857666015625" text="Number" />
