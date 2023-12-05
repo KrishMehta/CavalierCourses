@@ -63,8 +63,8 @@ List the primary contributions of each author. It is recommended to update this 
 * Created pop-ups for successfully creating account or errors for creating new account and login
 * Implemented the addCourse method in CourseService and checks to see if the course already exists
 * Initialized tableView with courses in course search and updates after new course is added
-* Helped with FXML in Scene Builder
-* Helped refactor and test
+* Helped refactor and test application
+* Redesigned the entire UI in Scene Builder
 
 ### [Author 4 - Thomas DeCanio]
 
@@ -79,4 +79,4 @@ List the primary contributions of each author. It is recommended to update this 
 
 ## Issues
 
-None
+None found at time of submission
