@@ -5,8 +5,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 
 /**
  * Class created by Krish
@@ -25,12 +23,6 @@ public class LoginController {
 
     @FXML
     private CheckBox showPasswordCheckBox;
-
-    @FXML
-    private Button closeButton;
-
-    @FXML
-    private BorderPane borderPane;
 
     private static int userID;
 
@@ -75,14 +67,9 @@ public class LoginController {
         SceneUtil.switchScene(event, "create_new_user.fxml");
     }
 
-    // https://stackoverflow.com/questions/25037724/how-to-close-a-java-window-with-a-button-click-javafx-project
-    // How to close the application with a button
     @FXML
     private void handleCloseButton() {
         Platform.exit();
-    }
-
-    public void initialize() {
     }
 
 }

@@ -127,6 +127,11 @@ public class CourseSearchController {
         SceneUtil.switchScene(event, "login.fxml");
     }
 
+    @FXML
+    public void handleCloseButton() {
+        Platform.exit();
+    }
+
     public void populateTable() {
         CourseService courseService = new CourseService();
         List<Course> courses = courseService.getAllCourses();
@@ -187,7 +192,4 @@ public class CourseSearchController {
         return isSubjectValid && isNumberValid && isTitleValid;
     }
 
-    public void handleCloseButton(ActionEvent event) {
-        Platform.exit();
-    }
 }

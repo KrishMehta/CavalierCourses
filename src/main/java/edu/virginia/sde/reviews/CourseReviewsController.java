@@ -141,6 +141,17 @@ public class CourseReviewsController {
         SceneUtil.switchScene(event, "my_reviews.fxml");
     }
 
+    @FXML
+    public void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
+    }
+
+    @FXML
+    public void handleCloseButton() {
+        Platform.exit();
+    }
+
+
     private void populateScreen() {
         String courseTitle = course.getSubject() + " " + course.getNumber() + ": " + course.getName();
         courseText.setText(courseTitle);
@@ -193,11 +204,4 @@ public class CourseReviewsController {
         table.setItems(reviewsList);
     }
 
-    public void handleCloseButton(ActionEvent event) {
-        Platform.exit();
-    }
-
-    public void handleLogOutButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "login.fxml");
-    }
 }

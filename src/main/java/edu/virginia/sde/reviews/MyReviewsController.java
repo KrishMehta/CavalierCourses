@@ -69,13 +69,13 @@ public class MyReviewsController {
     }
 
     @FXML
-    public void handleCloseButton(ActionEvent event) {
-        Platform.exit();
+    private void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
     }
 
     @FXML
-    private void handleLogOutButton(ActionEvent event) {
-        SceneUtil.switchScene(event, "login.fxml");
+    public void handleCloseButton() {
+        Platform.exit();
     }
 
 }
