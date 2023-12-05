@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -65,6 +66,16 @@ public class MyReviewsController {
     @FXML
     private void handleBackButton(ActionEvent event) {
         SceneUtil.switchScene(event, "course_search.fxml");
+    }
+
+    @FXML
+    public void handleCloseButton(ActionEvent event) {
+        Platform.exit();
+    }
+
+    @FXML
+    private void handleLogOutButton(ActionEvent event) {
+        SceneUtil.switchScene(event, "login.fxml");
     }
 
 }
