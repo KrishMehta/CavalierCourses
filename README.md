@@ -68,9 +68,14 @@ List the primary contributions of each author. It is recommended to update this 
 
 ### [Author 4 - Thomas DeCanio]
 
-* Author 4 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Implemented the handleSearchButton, matching subject and number exactly and matching to substrings of title
+* Fixed error messages for the popups in UserService not fully displaying 
+* Edited course reviews scene so that course information does not overlap with buttons
+* Edited course reviews scene so that average rating is better positioned
+* Bugfixed issue where courses in my reviews table were unclickable
+* Edited buttons to better match function and vice versa
+* Tested application and general bigfixing
+
 
 ## Issues
 
