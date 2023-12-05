@@ -4,52 +4,53 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
-            prefWidth="600.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/17.0.9"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseSearchController">
-    <TableView fx:id="table" layoutY="112.0" prefHeight="289.0" prefWidth="600.0">
-        <columns>
-            <TableColumn fx:id="subjectColumn" editable="false" prefWidth="112.0" text="Subject"/>
-            <TableColumn fx:id="numberColumn" editable="false" prefWidth="113.0" text="Number"/>
-            <TableColumn fx:id="titleColumn" editable="false" prefWidth="271.0" text="Title"/>
-            <TableColumn fx:id="ratingColumn" editable="false" prefWidth="117.0" text="Rating"/>
-        </columns>
-    </TableView>
-    <TextField fx:id="subject" alignment="CENTER" layoutX="25.0" layoutY="70.0" promptText="Course Subject"/>
-    <TextField fx:id="number" alignment="CENTER" layoutX="185.0" layoutY="70.0" promptText="Course Number"/>
-    <TextField fx:id="title" alignment="CENTER" layoutX="345.0" layoutY="70.0" promptText="Course Title"/>
-    <Text fill="#e57200" layoutX="226.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Search"
-          textAlignment="CENTER">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1024.0" style="-fx-background-color: #232D4B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.virginia.sde.reviews.CourseSearchController">
+    <ImageView fitHeight="640.0" fitWidth="1024.0" pickOnBounds="true">
+        <Image url="@../../../../Ariel.jpg" />
+    </ImageView>
+   <BorderPane layoutY="112.0">
+      <center>
+          <TableView fx:id="table" prefHeight="500.0" prefWidth="900.0" translateX="55.0">
+              <columns>
+                  <TableColumn fx:id="subjectColumn" editable="false" prefWidth="150.0" text="Subject" />
+                  <TableColumn fx:id="numberColumn" editable="false" prefWidth="150.0" text="Number" />
+                  <TableColumn fx:id="titleColumn" editable="false" prefWidth="450.0" text="Title" />
+                  <TableColumn fx:id="ratingColumn" editable="false" prefWidth="150.0" text="Rating" />
+              </columns>
+          </TableView>
+      </center>
+   </BorderPane>
+    <TextField fx:id="subject" alignment="CENTER" layoutX="180.0" layoutY="73.0" promptText="Course Subject" />
+    <TextField fx:id="number" alignment="CENTER" layoutX="353.0" layoutY="73.0" promptText="Course Number" />
+    <TextField fx:id="title" alignment="CENTER" layoutX="526.0" layoutY="73.0" promptText="Course Title" />
+    <Text fill="#fffefd" layoutX="437.0" layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Course Search" textAlignment="CENTER">
         <font>
-            <Font size="24.0"/>
+            <Font size="24.0" />
         </font>
     </Text>
-    <Button layoutX="518.0" layoutY="68.0" mnemonicParsing="false" onAction="#handleSearchButton"
-            text="Search" textAlignment="CENTER">
+    <Button layoutX="693.0" layoutY="71.0" mnemonicParsing="false" onAction="#handleSearchButton" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Search" textAlignment="CENTER">
         <font>
-            <Font size="14.0"/>
+            <Font size="14.0" />
         </font>
     </Button>
-    <Button layoutX="487.0" layoutY="25.0" mnemonicParsing="false"
-            onAction="#handleAddCourseButton" text="Add Course" textAlignment="CENTER">
+    <Button layoutX="767.0" layoutY="71.0" mnemonicParsing="false" onAction="#handleAddCourseButton" style="-fx-background-color: #E57200; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;" text="Add Course" textAlignment="CENTER">
         <font>
-            <Font size="14.0"/>
+            <Font size="14.0" />
         </font>
     </Button>
-    <Button layoutX="67.0" mnemonicParsing="false" onAction="#handleMyReviewsButton"
-            text="My Reviews" textAlignment="CENTER">
-        <font>
-            <Font size="14.0"/>
-        </font>
-    </Button>
-    <Button mnemonicParsing="false" onAction="#handleLogOutButton" text="Log Out"
-            textAlignment="CENTER">
-        <font>
-            <Font size="14.0"/>
-        </font>
-    </Button>
+   <Pane layoutY="1.0" prefHeight="25.0" prefWidth="1024.0" style="-fx-background-color: #F0F0F0;">
+      <children>
+         <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleCloseButton" style="-fx-background-radius: 0;" text="Close" />
+         <Button fx:id="logoutButon" layoutX="45.0" mnemonicParsing="false" onAction="#handleLogOutButton" style="-fx-background-radius: 0;" text="Logout" />
+         <Button fx:id="myReviewsButton" layoutX="99.0" mnemonicParsing="false" onAction="#handleMyReviewsButton" style="-fx-background-radius: 0;" text="My Reviews" />
+      </children>
+   </Pane>
 </AnchorPane>

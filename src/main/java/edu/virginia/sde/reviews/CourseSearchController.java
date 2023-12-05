@@ -1,5 +1,6 @@
 package edu.virginia.sde.reviews;
 
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -186,4 +187,7 @@ public class CourseSearchController {
         return isSubjectValid && isNumberValid && isTitleValid;
     }
 
+    public void handleCloseButton(ActionEvent event) {
+        Platform.exit();
+    }
 }
