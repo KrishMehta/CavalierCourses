@@ -49,7 +49,7 @@ public class MyReviewsController {
         });
     }
 
-    public void populateTable() {
+    private void populateTable() {
         ReviewService reviewService = new ReviewService();
         List<Review> reviews = reviewService.getReviewsForReviewer(user);
         ObservableList<Review> reviewsObservableList = FXCollections.observableArrayList(reviews);

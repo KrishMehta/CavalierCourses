@@ -142,15 +142,14 @@ public class CourseReviewsController {
     }
 
     @FXML
-    public void handleLogOutButton(ActionEvent event) {
+    private void handleLogOutButton(ActionEvent event) {
         SceneUtil.switchScene(event, "login.fxml");
     }
 
     @FXML
-    public void handleCloseButton() {
+    private void handleCloseButton() {
         Platform.exit();
     }
-
 
     private void populateScreen() {
         String courseTitle = course.getSubject() + " " + course.getNumber() + ": " + course.getName();

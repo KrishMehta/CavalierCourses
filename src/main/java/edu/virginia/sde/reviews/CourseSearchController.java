@@ -132,7 +132,7 @@ public class CourseSearchController {
         Platform.exit();
     }
 
-    public void populateTable() {
+    private void populateTable() {
         CourseService courseService = new CourseService();
         List<Course> courses = courseService.getAllCourses();
         ObservableList<Course> coursesList = FXCollections.observableArrayList(courses);
